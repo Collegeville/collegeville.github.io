@@ -1,0 +1,101 @@
+---
+layout: default
+title: Make your own Fables game
+permalink: /games/build/
+html_title: "Make your own Fables game | Collegeville"
+description: "A friendly walkthrough for building a Fables game on FablesCore, the Fables standards every game follows, and how to join the Collegeville Fables collection."
+---
+{% comment %}
+  A plain-language walkthrough of the FablesCore README's "See it working" and "Making a new game"
+  sections. When those sections change on FablesCore's main branch, a reminder issue opens in this
+  repo ("review the Make your own Fables game page"). If this page and the README ever disagree,
+  the README is right; update this page to match.
+{% endcomment %}
+<section class="hero hero--page">
+  <div class="wrap">
+    <h1>Make your own Fables game</h1>
+    <hr>
+    <p>Anyone can build a Fables game. FablesCore does the shared work, so you write the puzzles and the small piece of the page that shows them. Here's how, from a first look to publishing, and how to join the Collegeville Fables collection if you'd like to.</p>
+  </div>
+</section>
+
+<section class="wrap doc">
+  <h2>What FablesCore gives you</h2>
+  <p><a href="https://github.com/Collegeville/FablesCore">FablesCore</a> is the shared foundation under every Fables game. It is open source, and it gives your game:</p>
+  <ul>
+    <li><strong>The page shell:</strong> the header, the Today, Unlimited, Stats and Help tabs, the footer, light and dark themes, and phone and desktop layouts.</li>
+    <li><strong>Feedback:</strong> right and wrong answers announced clearly, for every player, including those using screen readers.</li>
+    <li><strong>The results screen:</strong> the score, streak, explanation and moral at the end of each puzzle.</li>
+    <li><strong>Sharing:</strong> a spoiler-free grid with one link, ready to copy or share from a phone.</li>
+    <li><strong>The weekly schedule:</strong> the easiest puzzle on Monday, the hardest on Saturday, and a Sunday capstone that mixes the week's ideas.</li>
+    <li><strong>Streaks and stats,</strong> saved on the player's own device and nowhere else.</li>
+    <li><strong>Puzzle checks</strong> that catch mistakes in your puzzle bank before players see them.</li>
+  </ul>
+  <p>You write just three things: the puzzles, a <code>render</code> function that shows a puzzle, and a <code>check</code> function that says whether an answer is right. Everything is plain HTML, CSS and JavaScript, with no frameworks and no build step.</p>
+</section>
+
+<section class="wrap doc">
+  <h2>See it working first</h2>
+  <p>FablesCore comes with <strong>ExampleFables</strong>, a tiny complete game: &ldquo;Which number breaks the pattern?&rdquo; It's the best place to start. These steps use <a href="https://desktop.github.com/">GitHub Desktop</a> on a Mac. On Windows, the same steps say &ldquo;Show in Explorer&rdquo;.</p>
+  <ol>
+    <li>In GitHub Desktop, choose <strong>File &gt; Clone Repository</strong>, pick the <strong>URL</strong> tab, enter <code>Collegeville/FablesCore</code>, and choose <strong>Clone</strong>.</li>
+    <li>Choose <strong>Repository &gt; Show in Finder</strong>.</li>
+    <li>Open the <code>example</code> folder and double-click <code>index.html</code>. The game opens in your browser.</li>
+    <li>To play another day, add <code>?date=</code> and a date to the end of the address in your browser, such as <code>?date=2026-11-29</code> (a Sunday capstone), and press Return.</li>
+  </ol>
+  <p>Look through <code>example/game.js</code> while you play. It's short, and its comments show which parts are the game's own.</p>
+</section>
+
+<section class="wrap doc">
+  <h2>Make your game</h2>
+  <ol>
+    <li><strong>Pick a name.</strong> A topic word plus Fables, written as one word with capitals: DataFables, ScaleFables. Search GitHub first to make sure no one else is using it. The repo name, the page address and the title on screen all match.</li>
+    <li><strong>Make a repo and copy the example.</strong> In GitHub Desktop, choose <strong>File &gt; New Repository</strong> and give it your game's name. Then copy from FablesCore's <code>example</code> folder into it: <code>index.html</code>, <code>game.js</code>, <code>game.css</code>, <code>icon.json</code>, the <code>fables-core</code> folder and the <code>puzzles</code> folder. Add the two license files described under the standards below.</li>
+    <li><strong>Change the game's settings.</strong> At the top of <code>game.js</code>, set <code>id</code>, <code>name</code>, <code>tagline</code>, <code>color</code>, <code>url</code> and the <code>help</code> text. Set <code>author</code> to your name for the copyright notice, and point <code>feedbackUrl</code> at a new issue in your own repo, so problem reports reach you.</li>
+    <li><strong>Write how a puzzle looks and is checked.</strong> Replace the example's <code>render</code> and <code>check</code> with your own. The <a href="https://github.com/Collegeville/FablesCore#the-contract">contract in the README</a> lists everything a game can pass to FablesCore.</li>
+    <li><strong>Write the puzzle bank.</strong> <code>example/tools/make-bank.js</code> shows the pattern: make the puzzles, check them, lay them out in weeks and number them. Give every puzzle an explanation and a one-line moral. This step and the icon step run small scripts with <a href="https://nodejs.org/">Node.js</a>, which is free to install.</li>
+    <li><strong>Check every puzzle has exactly one defensible answer.</strong> This matters most. Have the bank script check what it can, then solve each puzzle yourself and ask someone who knows the field to try them. Look hard for a second answer an expert could argue for, and fix or drop any puzzle that has one.</li>
+    <li><strong>Make the icon.</strong> Edit <code>icon.json</code> and run <code>node tools/make-icon.js path/to/icon.json</code> from FablesCore. It checks the family style, a rounded square in your game's color with one simple symbol, and writes every size you need. See <a href="https://github.com/Collegeville/FablesCore#icons">Icons</a>.</li>
+    <li><strong>Stay up to date.</strong> Copy FablesCore's <code>templates/update-fables-core.yml</code> into your repo as <code>.github/workflows/update-fables-core.yml</code>. Once a week it checks for a new FablesCore and opens a pull request for you to review. On github.com, turn on <strong>Settings &gt; Actions &gt; General &gt; Allow GitHub Actions to create and approve pull requests</strong>.</li>
+    <li><strong>Publish it.</strong> In GitHub Desktop, commit your files and choose <strong>Publish repository</strong>, with &ldquo;Keep this code private&rdquo; unticked. Then on github.com, open your repo's <strong>Settings &gt; Pages</strong>, choose <strong>Deploy from a branch</strong>, <code>main</code>, <code>/ (root)</code>, and save. Your game appears at <code>your-name.github.io/YourFables</code> a minute or two later. Add the topic <code>fables-game</code> to your repo so others can find it.</li>
+  </ol>
+  <p>A plain game serves its whole puzzle bank, so a curious player could read ahead. If that matters for your game, FablesCore can publish puzzles only through today. See <a href="https://github.com/Collegeville/FablesCore#keeping-future-puzzles-private">Keeping future puzzles private</a>.</p>
+
+  <h3>Where to host it</h3>
+  <p>Your game is yours. Host it in your own GitHub account or organization. You're encouraged to, and it needs no one's permission. It can stay there for as long as you like, whether or not it ever joins the Collegeville collection.</p>
+</section>
+
+{% include fables-standards.html %}
+
+<section class="wrap doc" id="joining">
+  <h2>Joining the Collegeville Fables collection</h2>
+  <p>If you'd like your game listed with the others on the <a href="{{ '/games/' | relative_url }}">Games page</a>, propose it for review. A short review keeps the collection coherent, so a player who enjoys one Fables game can trust the next.</p>
+  <ol>
+    <li><strong>Build your game</strong> on FablesCore and host it somewhere public.</li>
+    <li><strong>Open a proposal</strong> with the <a href="https://github.com/Collegeville/FablesCore/issues/new?template=collection-proposal.yml">collection proposal form</a> on GitHub. It asks for links to the game and its repo, the discipline, the skill it builds, who it's for, how the puzzles were made and checked, and who maintains it. You'll need a free GitHub account.</li>
+    <li><strong>Mike Heroux reviews it</strong> against the checklist below, and may ask for changes.</li>
+    <li><strong>If it's accepted,</strong> the game is listed on the Games page and in the games catalog, and it joins the shared Collegeville routines, including the weekly checks and the Fables standards.</li>
+  </ol>
+  <p>Some accepted games may move into the Collegeville organization, and others may stay where they are with a link from the Games page. That's decided together, game by game.</p>
+</section>
+
+<section class="wrap doc" id="checklist">
+  <h2>The review checklist</h2>
+  <p>This is the bar a game needs to clear to join the collection. It's published so you know it before you apply.</p>
+  <ul>
+    <li><strong>FablesCore:</strong> the game uses FablesCore and keeps it up to date, so its shell, feedback, sharing and results screen match the family.</li>
+    <li><strong>Fits the family:</strong> a daily puzzle that builds a real, current skill in a discipline, with a one-line moral at the end of each puzzle.</li>
+    <li><strong>Puzzle quality:</strong> each puzzle has exactly one defensible answer, is accurate, clear and not vague, and the difficulty climbs through the week in the standard way.</li>
+    <li><strong>Policies:</strong> it follows the Fables standards for privacy, security and spoilers: no secrets in the repo, results kept on the player's device, nothing sent anywhere, and the standard problem-report link.</li>
+    <li><strong>Licenses and copyright:</strong> MIT for code, CC BY 4.0 for content, a plain copyright notice with the author's name, and no photos or likenesses of real people.</li>
+    <li><strong>Sharing:</strong> the standard share format with one link.</li>
+    <li><strong>Maintenance:</strong> a named maintainer, and a plan for new puzzles so the game doesn't run out.</li>
+    <li><strong>Weekly checks:</strong> the game registers cleanly with the Collegeville weekly checks once it's added.</li>
+  </ul>
+</section>
+
+<section class="wrap doc doc__last">
+  <h2>Questions and ideas</h2>
+  <p>Stuck, or not sure your idea fits? Ask in a <a href="https://github.com/Collegeville/FablesCore/issues/new?template=game-idea.yml">game idea issue</a>, and say you'd like to build it yourself. This page follows the <a href="https://github.com/Collegeville/FablesCore#readme">FablesCore README</a>, and if the two ever disagree, the README is right.</p>
+  <p><a href="{{ '/games/ideas/' | relative_url }}">Have an idea for a Fables game?</a> · <a href="{{ '/games/' | relative_url }}">Back to the games</a></p>
+</section>
