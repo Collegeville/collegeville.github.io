@@ -23,6 +23,12 @@ The Games page is the catalog of the Fables family, built from `_data/games.yml`
 
 Jekyll builds the cards from the file on GitHub, so there is no script to run and the cards can't drift from the list. Once there are more than eight games, the page groups them by their first subject. Also add the game to the org profile README in [Collegeville/.github](https://github.com/Collegeville/.github); its weekly check flags any game missing there.
 
+## Community pages for the games
+
+- `games/ideas.html` (`/games/ideas/`): "Have an idea for a Fables game?", linked from the Games page. Its two doors open FablesCore's `game-idea` issue form and the build page.
+- `games/build.html` (`/games/build/`): "Make your own Fables game", a walkthrough of the FablesCore README's "See it working" and "Making a new game" sections, plus joining the collection and the review checklist. When those README sections change, FablesCore opens a reminder issue here to review the page.
+- `_includes/fables-standards.html`: the versioned Fables standards, shown on the build page at `#standards`. Its comment explains when to bump the version.
+
 ## Adding a tool
 
 1. Add an entry to `_data/tools.yml` (name, url, icon, summary, and optionally an example link). The Tools page shows one tile per entry, in file order.
