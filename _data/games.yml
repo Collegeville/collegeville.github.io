@@ -82,3 +82,12 @@
   subjects: [research]
   audience: "Students and researchers in any field"
   status: live
+
+- name: InsightFables
+  url: /InsightFables/
+  icon: insightfables.svg
+  alt: "InsightFables icon: a glowing light bulb"
+  summary: "What the research shows about people, beyond what we assume. First up, In Their Shoes: understanding ADHD and dyslexia."
+  subjects: [people]
+  audience: "Anyone who wants to understand the people around them"
+  status: in-progress
