@@ -1,0 +1,14 @@
+# Groups on the Games page, in display order. Each game's `category` in games.yml is one of these keys.
+# A group with no live or in-progress games is not shown.
+
+- key: computing
+  title: Computing
+  blurb: "Reading code, how it scales, when to trust a test, and who the software is for."
+
+- key: research
+  title: Data and Research
+  blurb: "Is the table, the study, or the source what it seems?"
+
+- key: music
+  title: Music
+  blurb: "Ear and eye training for melody and rhythm."

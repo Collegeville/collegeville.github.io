@@ -141,6 +141,8 @@ h2 {
 .intro p { font-size: 1.2rem; line-height: 1.6; max-width: 46rem; margin: 0; }
 .topics { padding-top: 3.5rem; padding-bottom: 4rem; }
 .topics--flush { padding-top: 0; }
+.topics .grid + h2 { margin-top: 3rem; }
+.topics__blurb { margin: -0.5rem 0 1.25rem; color: var(--color-muted); max-width: 46rem; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid--two .tile p,

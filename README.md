@@ -17,11 +17,11 @@ bundle exec jekyll serve   # http://localhost:4000
 
 The Games page is the catalog of the Fables family, built from `_data/games.yml`.
 
-1. Add one entry to `_data/games.yml` with the fields described at the top of that file. Use `status: planned` until work starts; planned games stay hidden.
+1. Add one entry to `_data/games.yml` with the fields described at the top of that file, including its `category`, placed with the other games in that category. Use `status: planned` until work starts; planned games stay hidden.
 2. Copy the game's `icons/icon.svg` from its repo to `assets/games/<name>.svg`, and its `icons/alt.txt` text into `alt`. A game needs an icon before it shows as live.
 3. Set `status: in-progress` to show it as coming soon (no link), then `live` once it is published.
 
-Jekyll builds the cards from the file on GitHub, so there is no script to run and the cards can't drift from the list. Once there are more than eight games, the page groups them by their first subject. Also add the game to the org profile README in [Collegeville/.github](https://github.com/Collegeville/.github); its weekly check flags any game missing there.
+Jekyll builds the cards from the file on GitHub, so there is no script to run and the cards can't drift from the list. The page groups the games by their `category`, in the order and with the titles set in `_data/game_categories.yml` (Computing, Data and Research, Music); add a category there before using it. Also add the game to the org profile README in [Collegeville/.github](https://github.com/Collegeville/.github); its weekly check flags any game missing there.
 
 ## Community pages for the games
 

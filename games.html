@@ -27,25 +27,21 @@ description: "The Fables games: short daily puzzles for the skills that matter m
 </div>
 
 {% comment %}
-  One card per entry in _data/games.yml. Planned games are hidden, and a game without an icon is
-  never shown as live. Once there are more than eight games, the cards group by first subject.
+  One card per entry in _data/games.yml, grouped by category in the order of
+  _data/game_categories.yml. Planned games are hidden, a game without an icon is never shown as
+  live, and a category with nothing to show is skipped.
 {% endcomment %}
-{% assign live_games = site.data.games | where: "status", "live" %}
-{% assign wip_games = site.data.games | where: "status", "in-progress" %}
-{% assign shown = live_games | concat: wip_games %}
-{% assign grouped = false %}
-{% if shown.size > 8 %}
-  {% assign groups = shown | group_by_exp: "g", "g.subjects.first" %}
-  {% assign grouped = true %}
-{% else %}
-  {% assign groups = shown | group_by_exp: "g", "'all'" %}
-{% endif %}
-
 <section class="wrap topics">
-  {% for group in groups %}
-  <h2>{% if grouped %}{{ group.name | capitalize }}{% else %}The Fables family{% endif %}</h2>
+  {% for cat in site.data.game_categories %}
+  {% assign in_cat = site.data.games | where: "category", cat.key %}
+  {% assign live_games = in_cat | where: "status", "live" %}
+  {% assign wip_games = in_cat | where: "status", "in-progress" %}
+  {% assign shown = live_games | concat: wip_games %}
+  {% if shown.size > 0 %}
+  <h2>{{ cat.title }}</h2>
+  {% if cat.blurb %}<p class="topics__blurb">{{ cat.blurb }}</p>{% endif %}
   <div class="grid">
-    {% for game in group.items %}
+    {% for game in shown %}
     {% assign live = false %}{% if game.status == 'live' and game.icon %}{% assign live = true %}{% endif %}
     <article class="tile tile--game{% if live %} tile--link{% else %} tile--soon{% endif %}">
       {% if game.icon %}
@@ -57,6 +53,7 @@ description: "The Fables games: short daily puzzles for the skills that matter m
     </article>
     {% endfor %}
   </div>
+  {% endif %}
   {% endfor %}
 </section>
 

@@ -1,4 +1,4 @@
-# The Fables family catalog: one entry per game. Adding a game is one entry here plus its icon.
+# The Fables family catalog: one entry per game, kept in category order. Adding a game is one entry here plus its icon.
 # The Games page shows live and in-progress games; planned ones stay listed here but hidden.
 # The Collegeville org profile README (repo Collegeville/.github) is checked against this file.
 #
@@ -7,24 +7,17 @@
 #   icon:     file name in assets/games/, copied from the game repo's icons/icon.svg
 #   alt:      the icon's alt text (the game repo's icons/alt.txt)
 #   summary:  one line on what the game teaches
-#   subjects: subject tags, also used as GitHub topics; the first one groups the catalog
+#   category: which group the Games page shows it under; one of the keys in _data/game_categories.yml
+#   subjects: subject tags, also used as GitHub topics
 #   audience: who it is for
 #   status:   live, in-progress, or planned. A game needs an icon before it can be live.
-
-- name: DataFables
-  url: /DataFables/
-  icon: datafables.svg
-  alt: "DataFables icon: a small table with one flagged cell"
-  summary: "A daily data-cleaning puzzle: find what's wrong with the table, or decide that nothing is."
-  subjects: [data]
-  audience: "Students and anyone who works with data"
-  status: live
 
 - name: CodeFables
   url: /CodeFables/
   icon: codefables.svg
   alt: "CodeFables icon: four short indented lines of code, with the third line flagged"
   summary: "Read short Python snippets, predict what they do, and spot what's wrong."
+  category: computing
   subjects: [code]
   audience: "Beginning programmers (CS1) and anyone who judges code"
   status: live
@@ -34,6 +27,7 @@
   icon: scalefables.svg
   alt: "ScaleFables icon: rising bars, with the last bar shooting up"
   summary: "How does it grow, and how does it speed up? Build the instinct for how code scales."
+  category: computing
   subjects: [scaling]
   audience: "Students past CS1 and anyone who reasons about performance"
   status: live
@@ -43,6 +37,7 @@
   icon: testfables.svg
   alt: "TestFables icon: a large check mark with a small gap in it"
   summary: "When can you trust a green checkmark? What would this test catch, and what would slip through?"
+  category: computing
   subjects: [testing]
   audience: "Undergraduate students who know basic programming"
   status: live
@@ -52,8 +47,29 @@
   icon: udxfables.svg
   alt: "UDXFables icon: a round-headed figure and a square-headed agent side by side"
   summary: "Who is it for, and what do they need right now? User and developer experience, a human focus that grows as AI automates the mechanics, for the people and agents who build and use software."
+  category: computing
   subjects: [experience]
   audience: "Anyone who builds software, tools, or communities"
+  status: live
+
+- name: DataFables
+  url: /DataFables/
+  icon: datafables.svg
+  alt: "DataFables icon: a small table with one flagged cell"
+  summary: "A daily data-cleaning puzzle: find what's wrong with the table, or decide that nothing is."
+  category: research
+  subjects: [data]
+  audience: "Students and anyone who works with data"
+  status: live
+
+- name: ResearchFables
+  url: /ResearchFables/
+  icon: researchfables.svg
+  alt: "ResearchFables icon: a magnifying glass over a small bar chart, with one bar flagged"
+  summary: "Is the result, the study, or the citation what it seems? Keep research judgment sharp: statistics, study design, fair studies, sources, and AI's role in research."
+  category: research
+  subjects: [research]
+  audience: "Students and researchers in any field"
   status: live
 
 - name: EarFables
@@ -61,6 +77,7 @@
   icon: earfables.svg
   alt: "EarFables icon: a stylized ear beside a musical note"
   summary: "Hear the tune, find the score: a short melody plays, and you pick the score that matches."
+  category: music
   subjects: [music, ear-training]
   audience: "Music students and anyone learning to read music"
   status: live
@@ -70,24 +87,7 @@
   icon: clapfables.svg
   alt: "ClapFables icon: two hands meeting in a clap, under a pair of beamed eighth notes"
   summary: "Hear the rhythm, find the score: two bars are clapped, and you pick the written rhythm that matches."
+  category: music
   subjects: [music, rhythm]
   audience: "Music students and anyone learning to read rhythm"
   status: live
-
-- name: ResearchFables
-  url: /ResearchFables/
-  icon: researchfables.svg
-  alt: "ResearchFables icon: a magnifying glass over a small bar chart, with one bar flagged"
-  summary: "Is the result, the study, or the citation what it seems? Keep research judgment sharp: statistics, study design, fair studies, sources, and AI's role in research."
-  subjects: [research]
-  audience: "Students and researchers in any field"
-  status: live
-
-- name: InsightFables
-  url: /InsightFables/
-  icon: insightfables.svg
-  alt: "InsightFables icon: a glowing light bulb"
-  summary: "What the research shows about people, beyond what we assume. First up, In Their Shoes: understanding ADHD and dyslexia."
-  subjects: [people]
-  audience: "Anyone who wants to understand the people around them"
-  status: in-progress
