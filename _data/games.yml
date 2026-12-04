@@ -52,6 +52,16 @@
   audience: "Anyone who builds software, tools, or communities"
   status: live
 
+- name: EpsilonFables
+  url: /EpsilonFables/
+  icon: epsilonfables.svg
+  alt: "EpsilonFables icon: a small three-by-three matrix grid with one cell in amber"
+  summary: "How many digits can you trust? Floating point, conditioning, stability and convergence, one object a day."
+  category: computing
+  subjects: [numerical-analysis]
+  audience: "Upper-division students and practicing scientists"
+  status: live
+
 - name: DataFables
   url: /DataFables/
   icon: datafables.svg
