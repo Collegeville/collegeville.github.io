@@ -62,6 +62,16 @@
   audience: "Upper-division students and practicing scientists"
   status: live
 
+- name: VnVFables
+  url: /VnVFables/
+  icon: vnvfables.svg
+  alt: "VnVFables icon: two interlocking check marks, one in amber"
+  summary: "Verification and validation: can you trust what the code produced? Tests, convergence, validation, reproducibility and provenance for research software."
+  category: computing
+  subjects: [verification, validation]
+  audience: "Upper-division students, graduate students, research software engineers and scientists"
+  status: live
+
 - name: DataFables
   url: /DataFables/
   icon: datafables.svg
