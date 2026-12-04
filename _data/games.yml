@@ -101,3 +101,13 @@
   subjects: [music, rhythm]
   audience: "Music students and anyone learning to read rhythm"
   status: live
+
+- name: ChordFables
+  url: /ChordFables/
+  icon: chordfables.svg
+  alt: "ChordFables icon: three notes stacked into a chord on a short staff"
+  summary: "Hear the harmony, find the score: a short chord progression plays, and you pick the score that matches."
+  category: music
+  subjects: [music, harmony]
+  audience: "Music students and anyone learning harmony"
+  status: live
