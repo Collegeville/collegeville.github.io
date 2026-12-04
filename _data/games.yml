@@ -72,6 +72,16 @@
   audience: "Students and anyone who works with data"
   status: live
 
+- name: SequelFables
+  url: /SequelFables/
+  icon: sequelfables.svg
+  alt: "SequelFables icon: a small table with one row in amber"
+  summary: "Read the query, predict the rows: a daily SQL puzzle about what a query really returns, and whether it answers the question asked."
+  category: research
+  subjects: [data, sql]
+  audience: "Students and anyone who works with data"
+  status: live
+
 - name: ResearchFables
   url: /ResearchFables/
   icon: researchfables.svg
