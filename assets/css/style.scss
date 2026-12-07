@@ -208,6 +208,7 @@ h2 {
 .tile--game .tile__status { margin-top: auto; padding-top: 0.9rem; font-size: 0.8rem; font-weight: 500; color: var(--color-muted); }
 .tile--link .tile__status { color: var(--color-pine); }
 .tile--soon { border-top-color: var(--color-rule); }
+.tile__new { display: inline-block; vertical-align: 0.15em; margin-left: 0.3rem; padding: 0 0.4rem; border-radius: var(--radius); background: var(--color-copper); color: #fff; font: 600 0.72rem/1.5 var(--font-ui); }
 
 /* Games page: "Why games?" link in the header and its popup --------------- */
 .hero__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem 3rem; }

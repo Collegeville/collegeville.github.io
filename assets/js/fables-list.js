@@ -203,6 +203,31 @@
     setInterval(check, 60 * 1000);
   }
 
+  // ---------------------------------------------------------------- Games page: New tags
+  // Games this player has not heard of get a New tag on their card. The first visit to any Fables
+  // page makes every game known. FablesCore (fables.js, "new in the Fables family") keeps the same
+  // record, fables:family = { "v": 1, "known": [ids] }: a game becomes known once it is played, or
+  // once a results screen has announced it.
+  function newTags() {
+    if (!storage || !catalog.length) return;
+    let known = null;
+    try {
+      const f = JSON.parse(storage.getItem('fables:family') ?? 'null');
+      if (f?.v === 1 && Array.isArray(f.known)) known = f.known;
+    } catch {
+      known = null;
+    }
+    if (!known) {
+      storage.setItem('fables:family', JSON.stringify({ v: 1, known: catalog.map((g) => g.id) }));
+      return;
+    }
+    for (const tile of document.querySelectorAll('[data-game]')) {
+      if (known.includes(tile.dataset.game)) continue;
+      tile.querySelector('h3')?.append(' ', el('span', { class: 'tile__new' }, 'New'));
+    }
+  }
+  newTags();
+
   const editorRoot = document.getElementById('my-list');
   if (editorRoot) editor(editorRoot);
   const todayRoot = document.getElementById('my-today');

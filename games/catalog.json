@@ -1,0 +1,21 @@
+---
+layout: null
+permalink: /games/catalog.json
+---
+{%- comment -%}
+  The live Fables games, for FablesCore's "New in the Fables family" alert (each game reads this
+  file, from the same site, to learn of games added since the player last looked). Newest first.
+  Same rule as the Games page: live only once it has an icon. The format is pinned by FablesCore's
+  test/new-games.test.js; change the two together.
+{%- endcomment -%}
+{%- assign live = site.data.games | where: "status", "live" | sort: "launched" | reverse -%}
+{
+  "v": 1,
+  "games": [
+{%- assign first = true -%}
+{%- for g in live -%}{%- if g.icon -%}
+{%- unless first -%},{%- endunless -%}{%- assign first = false %}
+    { "id": {{ g.name | downcase | jsonify }}, "name": {{ g.name | jsonify }}, "url": {{ g.url | absolute_url | jsonify }}, "summary": {{ g.summary | jsonify }}, "launched": {{ g.launched | jsonify }} }
+{%- endif -%}{%- endfor %}
+  ]
+}

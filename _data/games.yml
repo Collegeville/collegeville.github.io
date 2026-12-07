@@ -11,6 +11,8 @@
 #   subjects: subject tags, also used as GitHub topics
 #   audience: who it is for
 #   status:   live, in-progress, or planned. A game needs an icon before it can be live.
+#   launched: the day it went live (YYYY-MM-DD), for the new-games feed (/games/feed.xml) and the
+#             "New in the Fables family" alert; set it when the status becomes live.
 
 - name: CodeFables
   url: /CodeFables/
@@ -21,6 +23,7 @@
   subjects: [code]
   audience: "Beginning programmers (CS1) and anyone who judges code"
   status: live
+  launched: 2026-11-23
 
 - name: ScaleFables
   url: /ScaleFables/
@@ -31,6 +34,7 @@
   subjects: [scaling]
   audience: "Students past CS1 and anyone who reasons about performance"
   status: live
+  launched: 2026-11-23
 
 - name: TestFables
   url: /TestFables/
@@ -41,6 +45,7 @@
   subjects: [testing]
   audience: "Undergraduate students who know basic programming"
   status: live
+  launched: 2026-11-23
 
 - name: UDXFables
   url: /UDXFables/
@@ -51,6 +56,7 @@
   subjects: [experience]
   audience: "Anyone who builds software, tools, or communities"
   status: live
+  launched: 2026-11-23
 
 - name: EpsilonFables
   url: /EpsilonFables/
@@ -61,6 +67,7 @@
   subjects: [numerical-analysis]
   audience: "Upper-division students and practicing scientists"
   status: live
+  launched: 2026-12-04
 
 - name: VnVFables
   url: /VnVFables/
@@ -71,6 +78,7 @@
   subjects: [verification, validation]
   audience: "Upper-division students, graduate students, research software engineers and scientists"
   status: live
+  launched: 2026-12-04
 
 - name: DataFables
   url: /DataFables/
@@ -81,6 +89,7 @@
   subjects: [data]
   audience: "Students and anyone who works with data"
   status: live
+  launched: 2026-11-12
 
 - name: SequelFables
   url: /SequelFables/
@@ -91,6 +100,7 @@
   subjects: [data, sql]
   audience: "Students and anyone who works with data"
   status: live
+  launched: 2026-12-04
 
 - name: ResearchFables
   url: /ResearchFables/
@@ -101,6 +111,7 @@
   subjects: [research]
   audience: "Students and researchers in any field"
   status: live
+  launched: 2026-11-30
 
 - name: EarFables
   url: /EarFables/
@@ -111,6 +122,7 @@
   subjects: [music, ear-training]
   audience: "Music students and anyone learning to read music"
   status: live
+  launched: 2026-11-28
 
 - name: ClapFables
   url: /ClapFables/
@@ -121,6 +133,7 @@
   subjects: [music, rhythm]
   audience: "Music students and anyone learning to read rhythm"
   status: live
+  launched: 2026-11-28
 
 - name: ChordFables
   url: /ChordFables/
@@ -131,3 +144,4 @@
   subjects: [music, harmony]
   audience: "Music students and anyone learning harmony"
   status: live
+  launched: 2026-12-04

@@ -54,7 +54,7 @@ description: "The Fables games: short daily puzzles for the skills that matter m
   <div class="grid">
     {% for game in shown %}
     {% assign live = false %}{% if game.status == 'live' and game.icon %}{% assign live = true %}{% endif %}
-    <article class="tile tile--game{% if live %} tile--link{% else %} tile--soon{% endif %}">
+    <article class="tile tile--game{% if live %} tile--link{% else %} tile--soon{% endif %}"{% if live %} data-game="{{ game.name | downcase }}"{% endif %}>
       {% if game.icon %}
       <img class="tile__icon" src="{{ game.icon | prepend: '/assets/games/' | relative_url }}" alt="{{ game.alt | default: game.name | escape }}" width="64" height="64">
       {% endif %}
@@ -70,6 +70,8 @@ description: "The Fables games: short daily puzzles for the skills that matter m
 
 <section class="origins">
   <div class="wrap">
+    <h2>Hear about new games</h2>
+    <p>When a new Fables game launches, the next puzzle you finish in any Fables game tells you, and its card here is tagged New. To hear about it without playing, follow the <a href="{{ '/games/feed.xml' | relative_url }}">new games feed</a> in a feed reader (RSS): paste its address into the reader once, and each new game arrives there like a new post.</p>
     <h2>Your idea here</h2>
     <p><a href="{{ '/games/ideas/' | relative_url }}">Have an idea for a game?</a> Suggest one for Mike to build, or make your own on FablesCore.</p>
   </div>
