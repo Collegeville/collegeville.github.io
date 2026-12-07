@@ -26,6 +26,7 @@ Jekyll builds the cards from the file on GitHub, so there is no script to run an
 ## Community pages for the games
 
 - `games/ideas.html` (`/games/ideas/`): "Have an idea for a Fables game?", linked from the Games page. Its two doors open FablesCore's `game-idea` issue form and the build page.
+- `games/today.html` (`/games/today/`): "My Fables today", the start page for a player's daily list. The list is chosen in the "My daily list" panel on the Games page (`#my-list`) and kept in the browser; this page opens the first game on it not yet played today, and each game's results lead to the next (FablesCore 0.15.0 or later); a game skipped from its Today screen counts as done for that day. Both pages use `assets/js/fables-list.js` and the game list in `_includes/fables-catalog.html`. The list format is FablesCore's (`fables:list`), pinned by its `test/daily-list.test.js`; change the two together.
 - `games/build.html` (`/games/build/`): "Make your own Fables game", a walkthrough of the FablesCore README's "See it working" and "Making a new game" sections, plus joining the collection and the review checklist. When those README sections change, FablesCore opens a reminder issue here to review the page.
 - `_includes/fables-standards.html`: the versioned Fables standards, shown on the build page at `#standards`. Its comment explains when to bump the version.
 

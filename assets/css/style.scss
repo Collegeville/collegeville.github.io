@@ -314,6 +314,46 @@ h2 {
 .site-footer .site-footer__license { margin-top: 0.35rem; font-size: 0.75rem; }
 .site-footer a { color: inherit; }
 
+/* Games page: My daily list, and /games/today/ (assets/js/fables-list.js) --- */
+.mylist { padding-top: 3rem; }
+.mylist h2, .today h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--color-pine-deep); margin: 0 0 0.5rem; }
+.mylist__intro, .mylist__status, .today p { max-width: 46rem; margin: 0 0 0.9rem; }
+.mylist__status { font-family: var(--font-ui); font-size: 0.95rem; font-weight: 500; }
+.mylist__go {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--color-pine);
+  color: var(--color-on-pine);
+  font: 600 0.95rem/1.3 var(--font-ui);
+  text-decoration: none;
+}
+.mylist__go:hover { background: var(--color-pine-deep); }
+.mylist__edit { max-width: 46rem; border: 1px solid var(--color-rule); border-top: 3px solid var(--color-pine); border-radius: var(--radius); background: var(--color-surface); }
+.mylist__edit summary { padding: 0.8rem 1.2rem; font: 600 0.95rem/1.4 var(--font-ui); color: var(--color-pine); cursor: pointer; }
+.mylist__games { margin: 0; padding: 0 1.2rem 0.8rem; list-style: none; font-family: var(--font-ui); font-size: 0.95rem; }
+.mylist__game { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; padding: 0.35rem 0; border-top: 1px solid var(--color-rule); }
+.mylist__game label { display: flex; align-items: center; gap: 0.6rem; min-height: 2.5rem; cursor: pointer; }
+.mylist__game input { width: 1.15rem; height: 1.15rem; accent-color: var(--color-pine); }
+.mylist__game.is-on .mylist__name { font-weight: 600; color: var(--color-pine-deep); }
+.mylist__new { padding: 0 0.4rem; border-radius: var(--radius); background: var(--color-copper); color: #fff; font-size: 0.75rem; font-weight: 600; }
+.mylist__done { color: var(--color-pine); font-size: 0.85rem; font-weight: 600; }
+.mylist__skipped { color: var(--color-muted); font-size: 0.85rem; font-style: italic; }
+.mylist__move { margin-left: auto; display: flex; gap: 0.35rem; }
+.mylist__move button {
+  width: 2.5rem; height: 2.5rem;
+  border: 1px solid var(--color-rule); border-radius: var(--radius);
+  background: var(--color-bg); color: var(--color-ink);
+  font: 600 1rem/1 var(--font-ui); cursor: pointer;
+}
+.mylist__move button:hover:not(:disabled) { border-color: var(--color-pine); }
+.mylist__move button:disabled { color: var(--color-rule); cursor: default; }
+.mylist__move button:focus-visible, .mylist__game input:focus-visible, .mylist__edit summary:focus-visible { outline: 2px solid var(--color-copper); outline-offset: 2px; }
+.today { padding-top: 3rem; padding-bottom: 4rem; font-family: var(--font-ui); }
+.today__games { margin: 0 0 1rem; padding-left: 1.4rem; }
+.today__edit { font-size: 0.9rem; }
+
 @media (max-width: 56rem) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -331,7 +371,7 @@ h2 {
   .intro p { font-size: 1.1rem; }
   .popup { padding: 2rem 1.25rem 1.5rem; }
   .page { padding-top: 2.5rem; padding-bottom: 2.5rem; }
-  .doc, .doors { padding-top: 2.5rem; }
+  .doc, .doors, .mylist, .today { padding-top: 2.5rem; }
   .doc__last { padding-bottom: 3rem; }
   .grid--two { grid-template-columns: 1fr; }
 }
