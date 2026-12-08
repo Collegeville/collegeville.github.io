@@ -1,5 +1,5 @@
-// My daily list: a player picks some of the Fables to play each day, in their own order, on the
-// Games page (#my-list), then keeps one tab on /games/today/. That page opens the first game on the
+// My daily list: a player picks some of the Fables to play each day, in their own order, on
+// My Fables (/games/me/#my-list), then keeps one tab on /games/today/. That page opens the first game on the
 // list not yet played today; each game's results offer "Next: <game>" (FablesCore 0.15.0 or later);
 // the last game comes back here, which says the list is done and starts again the next day.
 //
@@ -16,6 +16,13 @@
 // day changes.
 (function () {
   'use strict';
+  // Old links (FablesCore, game Help, READMEs, bookmarks) point to the Games page's #my-list.
+  const onGamesPage = location.pathname.replace(/\/$/, '') === '/games';
+  if (onGamesPage && location.hash === '#my-list') {
+    location.replace('/games/me/#my-list');
+    return;
+  }
+  if (onGamesPage) window.addEventListener('hashchange', () => { if (location.hash === '#my-list') location.replace('/games/me/#my-list'); });
   const LIST_KEY = 'fables:list';
 
   let storage = null;
@@ -30,6 +37,10 @@
   const catalogEl = document.getElementById('fables-catalog');
   const catalog = catalogEl ? JSON.parse(catalogEl.textContent) : [];
   const byId = new Map(catalog.map((g) => [g.id, g]));
+  const shelvesEl = document.getElementById('fables-shelves');
+  const shelves = shelvesEl ? JSON.parse(shelvesEl.textContent) : [];
+  const ME = '/games/me/';
+  const ME_LIST = '/games/me/#my-list';
 
   // The player's own calendar day, as the games count it.
   function today(now = new Date()) {
@@ -97,28 +108,41 @@
     return node;
   }
 
-  // ---------------------------------------------------------------- Games page: choose the list
+  // ---------------------------------------------------------------- My Fables: the list editor
+  // Two parts, so it stays short as the family grows: "My list" (only the chosen games, in order,
+  // to move or remove) and "Add games" (one row per Games page shelf, opened to tick games on or
+  // off). Keyboard focus stays where it was after every change.
   function editor(root) {
     const status = root.querySelector('[data-list-status]');
-    const games = root.querySelector('[data-list-games]');
-    const details = root.querySelector('details');
+    const chosenEl = root.querySelector('[data-list-chosen]');
+    const shelvesRoot = root.querySelector('[data-list-shelves]');
     root.hidden = false;
     if (!storage) {
       status.replaceChildren('This browser is not saving data for this site (private browsing or blocked storage), so a daily list cannot be kept here.');
-      details.hidden = true;
+      root.querySelector('[data-list-add]').hidden = true;
       return;
     }
-    if (!readList() || location.hash === '#my-list') details.open = true;
+    // Which shelves are open, kept across redraws. A shelf opens by itself when the player has no
+    // list yet, or when it holds a game that is new to them.
+    const open = new Set();
+    const firstList = currentList();
+    const firstOffered = new Set(firstList ? firstList.offered : catalog.map((g) => g.id));
+    const shelfRows = [
+      ...shelves.map((s) => ({ key: s.key, title: s.title, games: catalog.filter((g) => g.category === s.key) })),
+      { key: '__other', title: 'Other', games: catalog.filter((g) => !shelves.some((s) => s.key === g.category)) },
+    ].filter((s) => s.games.length);
+    for (const s of shelfRows) if (!firstList || s.games.some((g) => !firstOffered.has(g.id))) open.add(s.key);
 
     function draw(focus) {
       const list = currentList();
       const day = today();
       const chosen = list ? list.games.map((g) => g.id) : [];
       const offered = new Set(list ? list.offered : catalog.map((g) => g.id));
+      const isNew = (id) => !!list && !offered.has(id);
       const done = chosen.filter((id) => doneToday(list, id, day)).length;
 
       if (!chosen.length) {
-        status.replaceChildren('No games chosen yet.');
+        status.replaceChildren('No games chosen yet: add some below.');
       } else {
         const next = list.games.find((g) => !doneToday(list, g.id, day));
         status.replaceChildren(
@@ -126,11 +150,9 @@
           next && el('a', { class: 'mylist__go', href: '/games/today/' }, done ? `Continue: ${next.name}` : 'Start my list'));
       }
 
-      const order = [...chosen, ...catalog.map((g) => g.id).filter((id) => !chosen.includes(id))];
-      games.replaceChildren(...order.map((id) => {
+      // My list: only the chosen games, in order.
+      chosenEl.replaceChildren(...chosen.map((id, k) => {
         const g = byId.get(id);
-        const k = chosen.indexOf(id);
-        const on = k >= 0;
         const move = (to) => {
           const ids = [...chosen];
           ids.splice(k, 1);
@@ -138,22 +160,63 @@
           saveList(ids);
           draw(`${id}:${to < k ? 'up' : 'down'}`);
         };
-        return el('li', { class: `mylist__game${on ? ' is-on' : ''}` },
-          el('label', {},
-            el('input', {
-              type: 'checkbox', checked: on, 'data-focus': `${id}:check`,
-              onchange: () => { saveList(on ? chosen.filter((x) => x !== id) : [...chosen, id]); draw(`${id}:check`); },
-            }),
-            el('span', { class: 'mylist__name' }, on ? `${k + 1}. ${g.name}` : g.name)),
-          list && !offered.has(id) && el('span', { class: 'mylist__new' }, 'New'),
-          on && (playedToday(id, day) ? el('span', { class: 'mylist__done' }, '✓ played today') : skippedToday(list, id, day) && el('span', { class: 'mylist__skipped' }, 'skipped today')),
-          on && el('span', { class: 'mylist__move' },
+        const remove = () => {
+          const ids = chosen.filter((x) => x !== id);
+          saveList(ids);
+          // Focus moves to the Remove button now in this place, or the one before, or the shelves.
+          const after = ids[k] ?? ids[k - 1];
+          draw(after ? `${after}:remove` : 'add:heading');
+        };
+        return el('li', { class: 'mylist__game is-on' },
+          el('span', { class: 'mylist__name' }, `${k + 1}. ${g.name}`),
+          isNew(id) && el('span', { class: 'mylist__new' }, 'New'),
+          playedToday(id, day) ? el('span', { class: 'mylist__done' }, '✓ played today') : skippedToday(list, id, day) && el('span', { class: 'mylist__skipped' }, 'skipped today'),
+          el('span', { class: 'mylist__move' },
             el('button', { type: 'button', 'data-focus': `${id}:up`, 'aria-label': `Move ${g.name} up`, disabled: k === 0, onclick: () => move(k - 1) }, '↑'),
-            el('button', { type: 'button', 'data-focus': `${id}:down`, 'aria-label': `Move ${g.name} down`, disabled: k === chosen.length - 1, onclick: () => move(k + 1) }, '↓')));
+            el('button', { type: 'button', 'data-focus': `${id}:down`, 'aria-label': `Move ${g.name} down`, disabled: k === chosen.length - 1, onclick: () => move(k + 1) }, '↓'),
+            el('button', { type: 'button', class: 'mylist__remove', 'data-focus': `${id}:remove`, 'aria-label': `Remove ${g.name} from my list`, onclick: remove }, 'Remove')));
       }));
-      // Keep the keyboard where it was; a move button that is now disabled hands focus to its box.
+      chosenEl.hidden = !chosen.length;
+
+      // Add games: one row per shelf.
+      shelvesRoot.replaceChildren(...shelfRows.map((s) => {
+        const on = s.games.filter((g) => chosen.includes(g.id)).length;
+        const fresh = s.games.some((g) => isNew(g.id));
+        const setShelf = (add) => {
+          const ids = add ? [...chosen, ...s.games.map((g) => g.id).filter((id) => !chosen.includes(id))] : chosen.filter((id) => !s.games.some((g) => g.id === id));
+          saveList(ids);
+          draw(`shelf:${s.key}:${add ? 'all' : 'none'}`);
+        };
+        const details = el('details', { class: 'mylist__shelf', open: open.has(s.key) },
+          el('summary', { 'data-focus': `shelf:${s.key}:summary` },
+            el('span', { class: 'mylist__shelf-title' }, s.title),
+            el('span', { class: 'mylist__count' }, `${on} of ${s.games.length} on your list`),
+            fresh && el('span', { class: 'mylist__new' }, 'New')),
+          el('ul', { class: 'mylist__games', 'aria-label': `${s.title} games` }, s.games.map((g) => {
+            const checked = chosen.includes(g.id);
+            return el('li', { class: `mylist__game${checked ? ' is-on' : ''}` },
+              el('label', {},
+                el('input', {
+                  type: 'checkbox', checked, 'data-focus': `${g.id}:check`,
+                  onchange: () => { saveList(checked ? chosen.filter((x) => x !== g.id) : [...chosen, g.id]); draw(`${g.id}:check`); },
+                }),
+                el('span', { class: 'mylist__name' }, g.name)),
+              isNew(g.id) && el('span', { class: 'mylist__new' }, 'New'),
+              g.summary && el('span', { class: 'mylist__summary' }, g.summary));
+          })),
+          el('p', { class: 'mylist__shelf-buttons' },
+            el('button', { type: 'button', 'data-focus': `shelf:${s.key}:all`, disabled: on === s.games.length, onclick: () => setShelf(true) }, 'Add all'),
+            el('button', { type: 'button', 'data-focus': `shelf:${s.key}:none`, disabled: on === 0, onclick: () => setShelf(false) }, 'Remove all')));
+        details.addEventListener('toggle', () => { if (details.open) open.add(s.key); else open.delete(s.key); });
+        return details;
+      }));
+
+      // Keep the keyboard where it was; a button that is now disabled hands focus to a neighbor.
       if (focus) {
-        const target = games.querySelector(`[data-focus="${focus}"]:not(:disabled)`) ?? games.querySelector(`[data-focus="${focus.split(':')[0]}:check"]`);
+        let target = root.querySelector(`[data-focus="${focus}"]:not(:disabled)`);
+        if (!target && focus.startsWith('shelf:')) target = root.querySelector(`[data-focus="shelf:${focus.split(':')[1]}:${focus.endsWith(':all') ? 'none' : 'all'}"]:not(:disabled)`) ?? root.querySelector(`[data-focus="shelf:${focus.split(':')[1]}:summary"]`);
+        if (!target) target = root.querySelector(`[data-focus="${focus.split(':')[0]}:check"]`) ?? root.querySelector(`[data-focus="${focus.split(':')[0]}:remove"]`);
+        if (!target && focus === 'add:heading') target = root.querySelector('[data-list-add] h3');
         target?.focus();
       }
     }
@@ -162,10 +225,70 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
   }
 
+  // ---------------------------------------------------------------- Games page: the list in one line
+  // The list is edited on My Fables; the Games page shows it in one line, and each live game's card
+  // has an "Add to my list" button. Old links to /games/#my-list forward to My Fables.
+  function gamesPage(line) {
+    if (!storage) { line.hidden = true; return; }
+    function draw() {
+      const list = currentList();
+      const day = today();
+      if (!list) {
+        line.replaceChildren(el('a', { href: ME_LIST }, 'Make your own daily list of Fables'));
+      } else {
+        const next = list.games.find((g) => !doneToday(list, g.id, day));
+        const started = list.games.some((g) => doneToday(list, g.id, day));
+        line.replaceChildren(`My daily list: ${list.games.length === 1 ? '1 game' : `${list.games.length} games`}`,
+          next ? [' · ', el('a', { class: 'mylist__inline-go', href: '/games/today/' }, started ? `Continue: ${next.name}` : 'Start')] : ' · all done today',
+          ' · ', el('a', { href: ME_LIST }, 'Edit'));
+      }
+      for (const tile of document.querySelectorAll('[data-game]')) {
+        const id = tile.dataset.game;
+        if (!byId.has(id)) continue;
+        const on = !!list?.games.some((g) => g.id === id);
+        let button = tile.querySelector('.tile__add');
+        if (!button) {
+          button = el('button', { type: 'button', class: 'tile__add tile__extra' });
+          button.addEventListener('click', () => {
+            const ids = (currentList()?.games ?? []).map((g) => g.id);
+            const has = ids.includes(id);
+            saveList(has ? ids.filter((x) => x !== id) : [...ids, id]);
+            draw();
+            button.focus();
+          });
+          tile.append(button);
+        }
+        button.textContent = on ? 'On my list ✓' : 'Add to my list';
+        button.setAttribute('aria-pressed', String(on));
+        button.setAttribute('aria-label', on ? `${byId.get(id).name} is on my daily list; press to remove it` : `Add ${byId.get(id).name} to my daily list`);
+      }
+    }
+    draw();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
+  }
+
   // ---------------------------------------------------------------- /games/today/: play the list
+  // A link with #import=<packed progress> (from Save my Fables on another device) shows what it
+  // holds and offers to import it, instead of opening the next game. See assets/js/my-fables.js.
   function todayPage(root) {
     const out = root.querySelector('[data-today]');
     let shownDay = null;
+    const P = window.Fables?.profile;
+    function notes() {
+      if (!P || !storage) return [];
+      const items = [];
+      if (P.shouldRemind(storage)) {
+        const p = el('p', { class: 'today__note' }, 'It’s been a while since you saved your Fables. ', el('a', { href: `${ME}#save` }, 'Save them in My Fables'), ' ',
+          el('button', { type: 'button', class: 'link-button', 'aria-label': 'Remind me in a month', onclick: () => { P.dismissReminder(storage); p.remove(); } }, 'Not now'));
+        items.push(p);
+      }
+      if (P.shouldOfferInstall(storage, { standalone: P.isStandalone(window) })) {
+        const p = el('p', { class: 'today__note' }, 'Add Fables Today to your home screen. ', el('a', { href: `${ME}#home-screen` }, 'How'), ' ',
+          el('button', { type: 'button', class: 'link-button', 'aria-label': 'Don’t show the home-screen note again', onclick: () => { P.dismissInstall(storage); p.remove(); } }, 'No thanks'));
+        items.push(p);
+      }
+      return items;
+    }
     function go() {
       const day = today();
       shownDay = day;
@@ -173,11 +296,18 @@
         out.replaceChildren(el('p', {}, 'This browser is not saving data for this site (private browsing or blocked storage), so a daily list cannot be kept here.'));
         return;
       }
+      if (/^#import=/.test(location.hash) && window.FablesMe?.importPreview) {
+        window.FablesMe.importPreview(out, location.hash, () => {
+          history.replaceState(null, '', location.pathname + location.search); // the link's data leaves the address
+          go();
+        });
+        return;
+      }
       const list = currentList();
       if (!list) {
         out.replaceChildren(
           el('p', {}, 'You have not made a daily list yet.'),
-          el('p', {}, el('a', { class: 'mylist__go', href: '/games/#my-list' }, 'Make my daily list')));
+          el('p', {}, el('a', { class: 'mylist__go', href: ME_LIST }, 'Make my daily list')));
         return;
       }
       const next = list.games.find((g) => !doneToday(list, g.id, day));
@@ -193,11 +323,12 @@
         el('h2', {}, 'All done for today'),
         rows,
         el('p', {}, 'Keep this tab: come back tomorrow and it starts your list again.'),
-        el('p', { class: 'today__edit' }, el('a', { href: '/games/#my-list' }, 'Change my list')));
+        ...notes(),
+        el('p', { class: 'today__edit' }, el('a', { href: ME_LIST }, 'Change my list'), ' · ', el('a', { href: ME }, 'My Fables')));
     }
     go();
     // A tab left open overnight starts the next day's list when the player comes back to it.
-    const check = () => { if (!document.hidden && today() !== shownDay) go(); };
+    const check = () => { if (!document.hidden && today() !== shownDay && !/^#import=/.test(location.hash)) go(); };
     document.addEventListener('visibilitychange', check);
     window.addEventListener('pageshow', (e) => { if (e.persisted) go(); });
     setInterval(check, 60 * 1000);
@@ -230,6 +361,8 @@
 
   const editorRoot = document.getElementById('my-list');
   if (editorRoot) editor(editorRoot);
+  const listLine = document.querySelector('[data-list-line]');
+  if (listLine) gamesPage(listLine);
   const todayRoot = document.getElementById('my-today');
   if (todayRoot) todayPage(todayRoot);
 })();

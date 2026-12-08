@@ -9,7 +9,8 @@
       <a href="{{ '/Corpus/' | relative_url }}">Corpus</a>
       <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>Archive</a>
       <span class="topbar__sep" aria-hidden="true"></span>
-      <a class="topbar__games" href="{{ '/games/' | relative_url }}"{% if page.url == '/games/' %} aria-current="page"{% elsif page.url contains '/games/' %} aria-current="true"{% endif %}>Games</a>
+      <a class="topbar__games" href="{{ '/games/' | relative_url }}"{% if page.url == '/games/' %} aria-current="page"{% elsif page.url contains '/games/' and page.url != '/games/me/' %} aria-current="true"{% endif %}>Games</a>
+      <a class="topbar__games" href="{{ '/games/me/' | relative_url }}"{% if page.url == '/games/me/' %} aria-current="page"{% endif %}>My Fables</a>
     </nav>
   </div>
 </header>

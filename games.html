@@ -3,6 +3,7 @@ layout: default
 title: Games
 permalink: /games/
 html_title: "Games | Collegeville"
+app: true
 description: "The Fables games: short daily puzzles for the skills that matter more as AI changes our work, from checking what AI does quickly to designing for the people and agents who build and use software."
 ---
 <section class="hero hero--page">
@@ -28,14 +29,8 @@ description: "The Fables games: short daily puzzles for the skills that matter m
   <p>Every Fables game works the same way. Each day brings a puzzle, the same one for everyone, climbing from the easiest on Monday to the hardest on Saturday, with a Sunday capstone that mixes the week's ideas; once you've seen them all, they come around again in a new order. When you finish, a results screen shows how you did, explains the answer, and points you to more games. When you want more, Unlimited mode serves extra practice puzzles that never touch your daily streak, and you can share a spoiler-free grid of your result, while your streaks and stats stay on your own device. Each game brings its own subject and puzzles, and the rest comes from a shared foundation, <a href="https://github.com/Collegeville/FablesCore">FablesCore</a>, so an improvement there reaches every game.</p>
 </div>
 
-<section class="wrap mylist" id="my-list" aria-labelledby="my-list-title" hidden>
-  <h2 id="my-list-title">My daily list</h2>
-  <p class="mylist__intro">Choose the games you play each day, in your order. Then keep one tab on <a href="{{ '/games/today/' | relative_url }}">your daily start page</a> and bookmark it: it opens the first game on your list, each game's results take you to the next, and the next day it starts again. Your list is saved in this browser only; nothing is sent anywhere.</p>
-  <p class="mylist__status" data-list-status aria-live="polite"></p>
-  <details class="mylist__edit">
-    <summary>Choose my games</summary>
-    <ol class="mylist__games" data-list-games aria-label="Games, with the ones on your list first, in order"></ol>
-  </details>
+<section class="wrap mylist-line">
+  <p class="mylist-line__text" data-list-line></p>
 </section>
 {% include fables-catalog.html %}
 <script src="{{ '/assets/js/fables-list.js' | relative_url }}" defer></script>
