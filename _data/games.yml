@@ -113,6 +113,83 @@
   status: live
   launched: 2026-11-30
 
+- name: ChanceFables
+  url: /ChanceFables/
+  icon: chancefables.svg
+  alt: "ChanceFables icon: two dice, one cream with three orange pips and one orange with five cream pips"
+  summary: "Is it as likely as it looks? Counting outcomes, \"at least one\", independence, expected value and Bayes, one puzzle a day."
+  category: math
+  subjects: [probability, math]
+  audience: "Students and anyone who reasons about chance"
+  status: live
+  launched: 2026-12-08
+
+- name: LimitFables
+  url: /LimitFables/
+  icon: limitfables.svg
+  alt: "LimitFables icon: a rising curve with a straight tangent line touching it at one gold point"
+  summary: "Limits, derivatives and integrals, and the classic slips: the chain rule's missing factor, the forgotten + C, 0/0."
+  category: math
+  subjects: [calculus, math]
+  audience: "Calculus students and anyone who uses rates and areas"
+  status: live
+  launched: 2026-12-08
+
+- name: MatrixFables
+  url: /MatrixFables/
+  icon: matrixfables.svg
+  alt: "MatrixFables icon: a two-by-two grid of squares between square brackets, with the top-right square in yellow"
+  summary: "Products, determinants, rank, inverses and eigenvalues, and why AB isn't BA."
+  category: math
+  subjects: [linear-algebra, math]
+  audience: "Linear algebra students, scientists and engineers"
+  status: live
+  launched: 2026-12-08
+
+- name: LogicFables
+  url: /LogicFables/
+  icon: logicfables.svg
+  alt: "LogicFables icon: a bold implication arrow, two cream bars leading to a gold arrowhead"
+  summary: "Negations, if-then, counting, sums and the pigeonhole principle."
+  category: math
+  subjects: [discrete-math, math]
+  audience: "CS and math students"
+  status: live
+  launched: 2026-12-08
+
+- name: BalanceFables
+  url: /BalanceFables/
+  icon: balancefables.svg
+  alt: "BalanceFables icon: a level balance beam on a stand, with a gold pan hanging from each end"
+  summary: "Keep both sides balanced: equations, inequalities and expressions, and the mistakes that tip them."
+  category: math
+  subjects: [algebra, math]
+  audience: "High-school and early-college students, and anyone brushing up"
+  status: live
+  launched: 2026-12-08
+
+- name: GraphFables
+  url: /GraphFables/
+  icon: graphfables.svg
+  alt: "GraphFables icon: a pair of axes with a curve rising more and more steeply to the right, its tip marked in amber"
+  summary: "Functions, graphs, shifts, inverses, exponentials and logs."
+  category: math
+  subjects: [precalculus, math]
+  audience: "High-school and early-college students"
+  status: live
+  launched: 2026-12-08
+
+- name: AngleFables
+  url: /AngleFables/
+  icon: anglefables.svg
+  alt: "AngleFables icon: a cream triangle with a blue arc marking one angle"
+  summary: "Angles, triangles, circles, similarity and the unit circle."
+  category: math
+  subjects: [geometry, trigonometry, math]
+  audience: "High-school and early-college students"
+  status: live
+  launched: 2026-12-08
+
 - name: EarFables
   url: /EarFables/
   icon: earfables.svg
