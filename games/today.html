@@ -4,11 +4,13 @@ title: My Fables today
 permalink: /games/today/
 html_title: "My Fables today | Collegeville"
 description: "Your daily list of Fables games: this page opens the next one you haven't played today."
+app: true
 ---
 {%- comment -%}
   "My daily list": keep one tab here. It opens the first game on the player's list not yet played
   today; each game's results lead to the next, and the last one comes back here. The list is
-  chosen on the Games page (#my-list) and kept in the browser. See assets/js/fables-list.js.
+  chosen on My Fables (/games/me/#my-list) and kept in the browser. See assets/js/fables-list.js.
+  A link with #import=<packed progress> shows an import preview first (assets/js/my-fables.js).
 {%- endcomment -%}
 <section class="hero hero--page">
   <div class="wrap">
@@ -23,4 +25,6 @@ description: "Your daily list of Fables games: this page opens the next one you 
   </div>
 </section>
 {% include fables-catalog.html %}
+<script src="{{ '/assets/fables-core/fables.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/my-fables.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/fables-list.js' | relative_url }}" defer></script>

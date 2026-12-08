@@ -21,12 +21,15 @@ The Games page is the catalog of the Fables family, built from `_data/games.yml`
 2. Copy the game's `icons/icon.svg` from its repo to `assets/games/<name>.svg`, and its `icons/alt.txt` text into `alt`. A game needs an icon before it shows as live.
 3. Set `status: in-progress` to show it as coming soon (no link), then `live` once it is published.
 
-Jekyll builds the cards from the file on GitHub, so there is no script to run and the cards can't drift from the list. The page groups the games by their `category`, in the order and with the titles set in `_data/game_categories.yml` (Computing, Data and Research, Music); add a category there before using it. Also add the game to the org profile README in [Collegeville/.github](https://github.com/Collegeville/.github); its weekly check flags any game missing there.
+Jekyll builds the cards from the file on GitHub, so there is no script to run and the cards can't drift from the list. The page groups the games by their `category`, in the order and with the titles set in `_data/game_categories.yml` (Computing, Data and Research, Math, Music); add a category there before using it. Also add the game to the org profile README in [Collegeville/.github](https://github.com/Collegeville/.github); its weekly check flags any game missing there.
 
 ## Community pages for the games
 
 - `games/ideas.html` (`/games/ideas/`): "Have an idea for a Fables game?", linked from the Games page. Its two doors open FablesCore's `game-idea` issue form and the build page.
-- `games/today.html` (`/games/today/`): "My Fables today", the start page for a player's daily list. The list is chosen in the "My daily list" panel on the Games page (`#my-list`) and kept in the browser; this page opens the first game on it not yet played today, and each game's results lead to the next (FablesCore 0.15.0 or later); a game skipped from its Today screen counts as done for that day. Both pages use `assets/js/fables-list.js` and the game list in `_includes/fables-catalog.html`. The list format is FablesCore's (`fables:list`), pinned by its `test/daily-list.test.js`; change the two together.
+- `games/me.html` (`/games/me/`): "My Fables", the player's own page. **My daily list** (`#my-list`): "My list" holds only the chosen games, in order, to move or remove; "Add games" has one row per Games page shelf, opened to tick games on or off (Add all, Remove all). Then **Your games** (results and streak in each game), **Save my Fables** (a file, a share link, or a QR code), **Bring my Fables here** (a file or a pasted link), **Add to your home screen**, and **My level in each game**. Everything stays in the browser. The page uses `assets/js/fables-list.js` (the list), `assets/js/my-fables.js` (the rest) and FablesCore's `Fables.profile` (`assets/fables-core/`, kept current by the Update FablesCore workflow). Each game's levels and their names, for My level, are in `_data/game_levels.yml`; add a game there when it goes live.
+- `games/today.html` (`/games/today/`): "My Fables today", the start page for a player's daily list. It opens the first game on the list not yet played today, and each game's results lead to the next (FablesCore 0.15.0 or later); a game skipped from its Today screen counts as done for that day. A link with `#import=…` (from Save my Fables) shows what it holds and offers to import it before going on. When the day is done, it may show the monthly reminder to save, and (from the third day of play) the note about adding Fables Today to the home screen. The list format is FablesCore's (`fables:list`), pinned by its `test/daily-list.test.js`; change the two together.
+- **The Games page** shows the list in one line ("My daily list: 4 games · Continue · Edit"), and each live game's card has an "Add to my list" button. An old link to `/games/#my-list` forwards to My Fables.
+- **Fables Today, the home-screen app:** `games/today/manifest.webmanifest`, with its own icon in `assets/today/` (made with FablesCore's `tools/make-icon.js` from each folder's `icon.json`). Today, My Fables and the Games page link it (`app: true` in their front matter).
 - `games/catalog.json` and `games/feed.xml`: the live games, newest first by `launched` in `_data/games.yml`. Every Fables game reads `catalog.json` (FablesCore 0.16.0 or later) to tell a player, once, on their next results screen, about a game added since they last looked; the Games page tags its card New. `feed.xml` is an Atom feed (RSS) of new games for feed readers, linked from the Games page and from every page's head. Both update themselves when a game goes live; just set its `launched` date.
 - `games/build.html` (`/games/build/`): "Make your own Fables game", a walkthrough of the FablesCore README's "See it working" and "Making a new game" sections, plus joining the collection and the review checklist. When those README sections change, FablesCore opens a reminder issue here to review the page.
 - `_includes/fables-standards.html`: the versioned Fables standards, shown on the build page at `#standards`. Its comment explains when to bump the version.
@@ -41,6 +44,10 @@ Jekyll builds the cards from the file on GitHub, so there is no script to run an
 1. Add an entry to `_data/games.yml` (name, url, icon, summary). The Games page shows one tile per entry, in file order.
 2. Save the game's square icon (SVG or PNG) in `assets/games/`.
 3. Optional: add a tile for it under "What's here now" in `index.html`.
+
+## Credits
+
+- QR codes on My Fables are drawn by [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 2.0.4, © 2009 Kazuhiko Arase, under the MIT License (`assets/js/vendor/qrcode-generator/LICENSE`). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 
 ## License
 

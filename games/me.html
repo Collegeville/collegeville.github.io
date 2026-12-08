@@ -1,0 +1,72 @@
+---
+layout: default
+title: My Fables
+permalink: /games/me/
+html_title: "My Fables | Collegeville"
+description: "Your daily list of Fables games, your progress, saving it or moving it to another device, your level in each game, and Fables Today on your home screen."
+app: true
+---
+{%- comment -%}
+  My Fables: the player's own page. The daily list (assets/js/fables-list.js) and everything else
+  (assets/js/my-fables.js), all kept in this browser. FablesCore (assets/fables-core) does the work.
+{%- endcomment -%}
+<section class="hero hero--page">
+  <div class="wrap">
+    <h1>My Fables</h1>
+    <hr>
+    <p>Your daily list, your progress, and your settings for the Fables games, all on this device.</p>
+  </div>
+</section>
+
+<div class="wrap me" id="my-fables">
+  <p class="me__note" data-install-note hidden></p>
+  <nav class="me__toc" aria-label="On this page">
+    <a href="#my-list">My daily list</a> · <a href="#your-games">Your games</a> · <a href="#save">Save my Fables</a> · <a href="#import">Bring my Fables here</a> · <a href="#home-screen">Home screen</a> · <a href="#my-level">My level</a>
+  </nav>
+
+  <section class="mylist" id="my-list" aria-labelledby="my-list-title" hidden>
+    <h2 id="my-list-title">My daily list</h2>
+    <p class="mylist__intro">Choose the games you play each day, in your order. Then keep one tab on <a href="{{ '/games/today/' | relative_url }}">your daily start page</a> and bookmark it: it opens the first game on your list, each game's results take you to the next, and the next day it starts again.</p>
+    <h3 class="mylist__h3">My list</h3>
+    <p class="mylist__status" data-list-status aria-live="polite"></p>
+    <ol class="mylist__chosen" data-list-chosen aria-label="My list, in order"></ol>
+    <div data-list-add>
+      <h3 class="mylist__h3" tabindex="-1">Add games</h3>
+      <p class="mylist__intro">Open a shelf and tick the games you want. Each one goes to the end of your list.</p>
+      <div class="mylist__shelves" data-list-shelves></div>
+    </div>
+  </section>
+
+  <section class="me__section" id="your-games" aria-labelledby="your-games-title">
+    <h2 id="your-games-title">Your games</h2>
+    <div data-section="games"></div>
+  </section>
+
+  <section class="me__section" id="save" aria-labelledby="save-title">
+    <h2 id="save-title">Save my Fables</h2>
+    <div data-section="save"></div>
+  </section>
+
+  <section class="me__section" id="import" aria-labelledby="import-title">
+    <h2 id="import-title">Bring my Fables here</h2>
+    <div data-section="import"></div>
+  </section>
+
+  <section class="me__section" id="home-screen" aria-labelledby="home-title">
+    <h2 id="home-title">Add to your home screen</h2>
+    <div data-section="home"></div>
+  </section>
+
+  <section class="me__section" id="my-level" aria-labelledby="level-title">
+    <h2 id="level-title">My level in each game</h2>
+    <div data-section="level"></div>
+  </section>
+
+  <p class="me__privacy">Your results stay on this device. A link, code or file holds only your puzzle results and settings, and goes only where you send it.</p>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+</div>
+{% include fables-catalog.html %}
+<script src="{{ '/assets/fables-core/fables.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/vendor/qrcode-generator/qrcode.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/my-fables.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/fables-list.js' | relative_url }}" defer></script>

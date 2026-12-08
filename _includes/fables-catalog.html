@@ -1,14 +1,20 @@
 {%- comment -%}
-  The live Fables games, for "My daily list" (assets/js/fables-list.js): id, name and address of
-  each, in Games page order. Same rule as the Games page: live only once it has an icon. A game's
-  id is its name in lowercase, the `id` it passes to Fables.start.
+  The live Fables games, for "My daily list" and My Fables (assets/js/fables-list.js,
+  assets/js/my-fables.js): id, name, address, shelf, summary and levels of each, in Games page
+  order, and the shelves in display order. Same rule as the Games page: live only once it has an
+  icon. A game's id is its name in lowercase, the `id` it passes to Fables.start.
 {%- endcomment -%}
 {%- assign out = "" | split: "" -%}
 {%- for cat in site.data.game_categories -%}
 {%- assign in_cat = site.data.games | where: "category", cat.key | where: "status", "live" -%}
 {%- for g in in_cat -%}{%- if g.icon -%}
-{%- capture entry -%}{"id":{{ g.name | downcase | jsonify }},"name":{{ g.name | jsonify }},"url":{{ g.url | relative_url | jsonify }}}{%- endcapture -%}
+{%- assign gid = g.name | downcase -%}
+{%- assign lv = site.data.game_levels.games[gid] -%}
+{%- capture entry -%}{"id":{{ gid | jsonify }},"name":{{ g.name | jsonify }},"url":{{ g.url | relative_url | jsonify }},"category":{{ g.category | jsonify }},"summary":{{ g.summary | jsonify }},"levels":{% if lv.levels %}{{ lv.levels | jsonify }}{% else %}[]{% endif %},"labels":{% if lv.labels %}{{ lv.labels | jsonify }}{% else %}null{% endif %}}{%- endcapture -%}
 {%- assign out = out | push: entry -%}
 {%- endif -%}{%- endfor -%}
 {%- endfor -%}
+{%- assign shelves = "" | split: "" -%}
+{%- for cat in site.data.game_categories -%}{%- capture s -%}{"key":{{ cat.key | jsonify }},"title":{{ cat.title | jsonify }}}{%- endcapture -%}{%- assign shelves = shelves | push: s -%}{%- endfor -%}
 <script type="application/json" id="fables-catalog">[{{ out | join: "," }}]</script>
+<script type="application/json" id="fables-shelves">[{{ shelves | join: "," }}]</script>

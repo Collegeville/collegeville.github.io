@@ -18,7 +18,15 @@
 
 <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32.png' | relative_url }}">
+{% if page.app %}
+<!-- Fables Today, the home-screen app (Today, My Fables and the Games page): its own icon. -->
+<link rel="manifest" href="{{ '/games/today/manifest.webmanifest' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/today/a/apple-touch-icon.png' | relative_url }}">
+<meta name="apple-mobile-web-app-title" content="Today">
+<meta name="theme-color" content="#163A2F">
+{% else %}
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+{% endif %}
 
 <!-- GoatCounter (cookie-free analytics) -->
 <script data-goatcounter="https://maherou-collegeville.goatcounter.com/count"

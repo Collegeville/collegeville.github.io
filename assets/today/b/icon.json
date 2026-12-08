@@ -1,0 +1,15 @@
+{
+  "color": "#1F4D3F",
+  "accent": "#E08A4F",
+  "out": ".",
+  "maskable": true,
+  "alt": "Fables Today icon: a short to-do list of three lines, the first two checked off",
+  "symbol": [
+    { "rect": [0.18, 0.22, 0.14, 0.14], "fill": "accent" },
+    { "rect": [0.38, 0.25, 0.44, 0.08], "fill": "soft" },
+    { "rect": [0.18, 0.43, 0.14, 0.14], "fill": "accent" },
+    { "rect": [0.38, 0.46, 0.44, 0.08], "fill": "soft" },
+    { "rect": [0.18, 0.64, 0.14, 0.14], "fill": "paper" },
+    { "rect": [0.38, 0.67, 0.44, 0.08], "fill": "paper" }
+  ]
+}
