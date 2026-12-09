@@ -309,3 +309,14 @@
   audience: "Anyone who needs to check a number quickly"
   status: live
   launched: 2026-12-09
+
+- name: CheckFables
+  url: /CheckFables/
+  icon: checkfables.svg
+  alt: "CheckFables icon: a cream speech bubble with a rose check mark inside"
+  summary: "Is the AI's answer right? Catch the total that doesn't add up, the citation that doesn't exist, the summary that dropped a condition, and the advice missing its caveat."
+  category: professional
+  subjects: [checking, ai]
+  audience: "Anyone who uses AI answers at work or at home"
+  status: live
+  launched: 2026-12-09
