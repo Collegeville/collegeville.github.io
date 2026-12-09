@@ -297,7 +297,8 @@
   category: professional
   subjects: [ethics, ai]
   audience: "Anyone who builds, buys or uses AI at work"
-  status: in-progress
+  status: live
+  launched: 2026-12-09
 
 - name: FermiFables
   url: /FermiFables/
