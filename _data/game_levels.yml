@@ -15,6 +15,7 @@ games:
   researchfables: { levels: [1, 2, 3], labels: { 1: Assumption check, 2: Scene, 3: Spot the flaw } }
   chartfables: { levels: [1, 2, 3], labels: { 1: Assumption check, 2: Scene, 3: Spot the flaw } }
   securityfables: { levels: [1, 2, 3], labels: { 1: Assumption check, 2: Scene, 3: Spot the flaw } }
+  checkfables: { levels: [1, 2, 3], labels: { 1: "What's wrong?", 2: Which to trust, 3: Check first } }
   chancefables: { levels: [1, 2, 3] }
   limitfables: { levels: [1, 2, 3] }
   matrixfables: { levels: [1, 2, 3] }
