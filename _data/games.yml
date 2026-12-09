@@ -136,26 +136,6 @@
   launched: 2026-12-09
 
 
-- name: EthicsFables
-  url: /EthicsFables/
-  icon: ethicsfables.svg
-  alt: "EthicsFables icon: a balance scale with two gold pans"
-  summary: "Is it right, and what do the standards say? The ethics of AI and of professional work: fairness, privacy, accountability, transparency, authorship and research integrity."
-  category: professional
-  subjects: [ethics, ai]
-  audience: "Anyone who builds, buys or uses AI at work"
-  status: in-progress
-
-- name: FermiFables
-  url: /FermiFables/
-  icon: fermifables.svg
-  alt: "FermiFables icon: a yellow times-ten sign above a cream tally of four marks crossed by a yellow fifth"
-  summary: "About how many? Estimate to the nearest power of ten from a few rough facts, and learn the slips that throw an answer off by a thousand."
-  category: professional
-  subjects: [estimation, math]
-  audience: "Anyone who needs to check a number quickly"
-  status: live
-  launched: 2026-12-09
 - name: ChanceFables
   url: /ChanceFables/
   icon: chancefables.svg
@@ -298,3 +278,24 @@
   audience: "Children about 5 to 12, and younger with a grown-up"
   status: live
   launched: 2026-12-08
+
+- name: EthicsFables
+  url: /EthicsFables/
+  icon: ethicsfables.svg
+  alt: "EthicsFables icon: a balance scale with two gold pans"
+  summary: "Is it right, and what do the standards say? The ethics of AI and of professional work: fairness, privacy, accountability, transparency, authorship and research integrity."
+  category: professional
+  subjects: [ethics, ai]
+  audience: "Anyone who builds, buys or uses AI at work"
+  status: in-progress
+
+- name: FermiFables
+  url: /FermiFables/
+  icon: fermifables.svg
+  alt: "FermiFables icon: a yellow times-ten sign above a cream tally of four marks crossed by a yellow fifth"
+  summary: "About how many? Estimate to the nearest power of ten from a few rough facts, and learn the slips that throw an answer off by a thousand."
+  category: professional
+  subjects: [estimation, math]
+  audience: "Anyone who needs to check a number quickly"
+  status: live
+  launched: 2026-12-09
