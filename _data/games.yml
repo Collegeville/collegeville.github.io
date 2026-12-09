@@ -113,6 +113,17 @@
   status: live
   launched: 2026-11-30
 
+- name: ChartFables
+  url: /ChartFables/
+  icon: chartfables.svg
+  alt: "ChartFables icon: a small bar chart on a baseline, with one bar in the accent color"
+  summary: "Is the picture telling the truth about the numbers? Read charts, figures and tables: honest scales, the right chart, error bars, and maps that count or compare."
+  category: professional
+  subjects: [charts, research]
+  audience: "Anyone who reads charts at work, research or not"
+  status: live
+  launched: 2026-12-09
+
 - name: ChanceFables
   url: /ChanceFables/
   icon: chancefables.svg
