@@ -124,6 +124,17 @@
   status: live
   launched: 2026-12-09
 
+- name: SecurityFables
+  url: /SecurityFables/
+  icon: securityfables.svg
+  alt: "SecurityFables icon: a padlock with a question mark on its body"
+  summary: "Is it safe, or does it only look safe? Spot phishing, choose passwords and sign-in methods, read where a link really goes, and tell real risks from imagined ones."
+  category: professional
+  subjects: [security]
+  audience: "Anyone who uses email, the web and a phone, at work or at home"
+  status: live
+  launched: 2026-12-09
+
 - name: ChanceFables
   url: /ChanceFables/
   icon: chancefables.svg

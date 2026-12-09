@@ -14,6 +14,7 @@ games:
   sequelfables: { levels: [1, 2, 3, 4, 5, 6, 7, 8], labels: { 1: Monday, 2: Tuesday, 3: Wednesday, 4: Thursday, 5: Friday, 6: Saturday, 7: Sunday capstone, 8: Bonus } }
   researchfables: { levels: [1, 2, 3], labels: { 1: Assumption check, 2: Scene, 3: Spot the flaw } }
   chartfables: { levels: [1, 2, 3], labels: { 1: Assumption check, 2: Scene, 3: Spot the flaw } }
+  securityfables: { levels: [1, 2, 3], labels: { 1: Assumption check, 2: Scene, 3: Spot the flaw } }
   chancefables: { levels: [1, 2, 3] }
   limitfables: { levels: [1, 2, 3] }
   matrixfables: { levels: [1, 2, 3] }
