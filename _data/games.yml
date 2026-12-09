@@ -222,3 +222,33 @@
   audience: "Music students and anyone learning harmony"
   status: live
   launched: 2026-12-04
+
+- name: CatchFables
+  url: /CatchFables/
+  icon: catchfables.svg
+  alt: "CatchFables icon: a friendly robot face looking through a magnifying glass"
+  summary: "A friendly robot answers questions; is it right? Spot wrong answers, nonsense and made-up facts, and learn to check what a robot tells you."
+  category: young
+  subjects: [checking, ai-literacy]
+  audience: "Children about 5 to 12, and younger with a grown-up"
+  status: in-progress
+
+- name: TeachFables
+  url: /TeachFables/
+  icon: teachfables.svg
+  alt: "TeachFables icon: a friendly robot face beside a small chalkboard with an arrow on it"
+  summary: "Work with the robot: give it clear directions, teach it with good examples, ask good questions and find patterns."
+  category: young
+  subjects: [instructions, ai-literacy]
+  audience: "Children about 5 to 12, and younger with a grown-up"
+  status: in-progress
+
+- name: FairFables
+  url: /FairFables/
+  icon: fairfables.svg
+  alt: "FairFables icon: a friendly robot face holding a heart"
+  summary: "Use the robot well: keep private things private, be fair and kind, know what a robot is and isn't, and be honest about its help."
+  category: young
+  subjects: [ethics, ai-literacy]
+  audience: "Children about 5 to 12, and younger with a grown-up"
+  status: in-progress
