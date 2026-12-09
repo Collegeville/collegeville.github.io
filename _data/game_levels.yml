@@ -23,3 +23,6 @@ games:
   earfables: { levels: [1, 2, 3, 4, 5, 6, 7], labels: *days }
   clapfables: { levels: [1, 2, 3, 4, 5, 6, 7], labels: *days }
   chordfables: { levels: [1, 2, 3, 4, 5, 6, 7], labels: *days }
+  catchfables: { levels: [1, 2], labels: { 1: Early reader, 2: Big kid } }
+  teachfables: { levels: [1, 2], labels: { 1: Early reader, 2: Big kid } }
+  fairfables: { levels: [1, 2], labels: { 1: Early reader, 2: Big kid } }
