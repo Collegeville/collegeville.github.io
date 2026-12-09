@@ -231,7 +231,8 @@
   category: young
   subjects: [checking, ai-literacy]
   audience: "Children about 5 to 12, and younger with a grown-up"
-  status: in-progress
+  status: live
+  launched: 2026-12-08
 
 - name: TeachFables
   url: /TeachFables/
@@ -241,7 +242,8 @@
   category: young
   subjects: [instructions, ai-literacy]
   audience: "Children about 5 to 12, and younger with a grown-up"
-  status: in-progress
+  status: live
+  launched: 2026-12-08
 
 - name: FairFables
   url: /FairFables/
@@ -251,4 +253,5 @@
   category: young
   subjects: [ethics, ai-literacy]
   audience: "Children about 5 to 12, and younger with a grown-up"
-  status: in-progress
+  status: live
+  launched: 2026-12-08
