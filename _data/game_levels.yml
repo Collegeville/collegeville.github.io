@@ -28,3 +28,6 @@ games:
   catchfables: { levels: [1, 2], labels: { 1: Early reader, 2: Big kid } }
   teachfables: { levels: [1, 2], labels: { 1: Early reader, 2: Big kid } }
   fairfables: { levels: [1, 2], labels: { 1: Early reader, 2: Big kid } }
+  ethicsfables: { levels: [1, 2, 3], labels: { 1: Assumption check, 2: Scene, 3: Spot the flaw } }
+  fermifables: { levels: [1, 2, 3] }
+  gitfables: { levels: [1, 2, 3] }
