@@ -28,6 +28,9 @@ description: "A friendly walkthrough for building a Fables game on FablesCore, t
     <li><strong>The results screen:</strong> the score, streak, explanation and moral at the end of each puzzle.</li>
     <li><strong>Sharing:</strong> a spoiler-free grid with one link, ready to copy or share from a phone.</li>
     <li><strong>The weekly schedule:</strong> the easiest puzzle on Monday, the hardest on Saturday, and a Sunday capstone that mixes the week's ideas.</li>
+    <li><strong>A puzzle every day:</strong> once every daily puzzle has been played, the collection comes around again in a new order, with new puzzles going ahead of repeats.</li>
+    <li><strong>Unlimited mode:</strong> extra practice puzzles, chosen by topic and level or as a mix, that never touch the daily streak.</li>
+    <li><strong>Problem reports:</strong> a quiet link on every finished puzzle that opens an issue in your repo, already filled in with the game, the puzzle and their versions.</li>
     <li><strong>Streaks and stats,</strong> saved on the player's own device and nowhere else.</li>
     <li><strong>Puzzle checks</strong> that catch mistakes in your puzzle bank before players see them.</li>
   </ul>
@@ -50,7 +53,7 @@ description: "A friendly walkthrough for building a Fables game on FablesCore, t
   <h2>Make your game</h2>
   <ol>
     <li><strong>Pick a name.</strong> A topic word plus Fables, written as one word with capitals: DataFables, ScaleFables. Search GitHub first to make sure no one else is using it. The repo name, the page address and the title on screen all match.</li>
-    <li><strong>Make a repo and copy the example.</strong> In GitHub Desktop, choose <strong>File &gt; New Repository</strong> and give it your game's name. Then copy from FablesCore's <code>example</code> folder into it: <code>index.html</code>, <code>game.js</code>, <code>game.css</code>, <code>icon.json</code>, the <code>fables-core</code> folder and the <code>puzzles</code> folder. Add the two license files described under the standards below.</li>
+    <li><strong>Make a repo and copy the example.</strong> In GitHub Desktop, choose <strong>File &gt; New Repository</strong> and give it your game's name. Then copy from FablesCore's <code>example</code> folder into it: <code>index.html</code>, <code>game.js</code>, <code>game.css</code>, <code>icon.json</code>, the <code>fables-core</code> folder and the <code>puzzles</code> folder. In <code>index.html</code>, change the title, description and link preview tags to your game's. Put the family's spoiler notice (see the standards below), with a link to your game, in your README and in <code>puzzles/README.md</code>. Add the two license files described under the standards.</li>
     <li><strong>Change the game's settings.</strong> At the top of <code>game.js</code>, set <code>id</code>, <code>name</code>, <code>tagline</code>, <code>color</code>, <code>url</code> and the <code>help</code> text. Set <code>author</code> to your name for the copyright notice, and point <code>feedbackUrl</code> at a new issue in your own repo, so problem reports reach you.</li>
     <li><strong>Write how a puzzle looks and is checked.</strong> Replace the example's <code>render</code> and <code>check</code> with your own. The <a href="https://github.com/Collegeville/FablesCore#the-contract">contract in the README</a> lists everything a game can pass to FablesCore.</li>
     <li><strong>Write the puzzle bank.</strong> <code>example/tools/make-bank.js</code> shows the pattern: make the puzzles, check them, lay them out in weeks and number them. Give every puzzle an explanation and a one-line moral. This step and the icon step run small scripts with <a href="https://nodejs.org/">Node.js</a>, which is free to install.</li>
