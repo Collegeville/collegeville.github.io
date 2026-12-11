@@ -81,7 +81,17 @@ test('/lab/ lists Lab experiments with all three name ideas, and set-aside and p
   assert.match(html, /Moved to the shelves[\s\S]*href="\/PromotedFables\/">PromotedFables</);
   assert.match(html, /Invited to try these out\? Send Mike your thoughts\./);
   const games = JSON.parse(/<script type="application\/json" id="lab-games">(.*?)<\/script>/.exec(html)[1]);
-  assert.deepEqual(games, [{ id: 'lab-sample', names: ['StepFables', 'BalanceKids', 'UndoFables'], stars: true }]);
+  assert.deepEqual(games.find((g) => g.id === 'lab-sample'), { id: 'lab-sample', names: ['StepFables', 'BalanceKids', 'UndoFables'], stars: true });
+  assert.ok(!games.some((g) => g.id === 'lab-aside'), 'a set-aside game gets no feedback entry');
+});
+
+test('/lab/ lists StepFables, the Lab’s first experiment', () => {
+  const html = real('lab/index.html');
+  assert.match(html, /Name ideas:<\/span> StepFables · BalanceKids · UndoFables/);
+  assert.match(html, /href="\/StepFables\/">Try it</);
+  assert.match(html, /src="\/assets\/games\/stepfables\.svg"/);
+  const games = JSON.parse(/<script type="application\/json" id="lab-games">(.*?)<\/script>/.exec(html)[1]);
+  assert.deepEqual(games, [{ id: 'lab-steps', names: ['StepFables', 'BalanceKids', 'UndoFables'], stars: true }]);
 });
 
 test('/lab/ leaves out empty sections, and says so when there are no experiments', () => {

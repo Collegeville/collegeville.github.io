@@ -339,3 +339,16 @@
   audience: "Anyone who uses AI answers at work or at home"
   status: live
   launched: 2026-12-09
+
+- names: [StepFables, BalanceKids, UndoFables]
+  name: StepFables
+  id: lab-steps
+  url: /StepFables/
+  icon: stepfables.svg
+  alt: "StepFables icon: a level balance with an x-box on one pan and three counters on the other"
+  idea: "Solve an equation one move at a time with a robot friend, on a balance."
+  learn: "Does solving one move at a time help students who get lost in the middle of a multi-step equation?"
+  audience: "Older kids, about 10 to 13"
+  status: lab
+  entered: 2026-12-11
+  stars: true
