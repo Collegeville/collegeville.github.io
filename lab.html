@@ -1,0 +1,100 @@
+---
+layout: default
+title: Fables Lab
+permalink: /lab/
+html_title: "Fables Lab | Collegeville"
+description: "New Fables game ideas we're trying out. Rough edges included."
+noindex: true
+private: true
+sitemap: false
+---
+{% comment %}
+  Fables Lab: one card per `status: lab` entry in _data/games.yml, then "Tried and set aside"
+  (status: set-aside) and "Moved to the shelves" (live entries with from_lab), each left out while
+  empty. Kept off search engines, and loads nothing from any other site (no web fonts, no
+  analytics): `private: true`. Give feedback is FablesCore's panel (assets/fables-core/lab.js);
+  it writes a message the tester sends themselves. Nothing is sent from here. See FablesCore's
+  docs/LAB.md.
+{% endcomment %}
+{%- assign lab = site.data.games | where: "status", "lab" | sort: "entered" | reverse -%}
+{%- assign aside = site.data.games | where: "status", "set-aside" -%}
+{%- assign moved = "" | split: "" -%}
+{%- for g in site.data.games -%}{%- if g.status == "live" and g.from_lab -%}{%- assign moved = moved | push: g -%}{%- endif -%}{%- endfor -%}
+<section class="hero hero--page">
+  <div class="wrap">
+    <img class="lab-hero__icon" src="{{ '/assets/games/lab.svg' | relative_url }}" alt="" width="56" height="56">
+    <h1>Fables Lab</h1>
+    <hr>
+    <p>Fables Lab is where new game ideas get their first try. Each experiment has just a few puzzles and may change, move or disappear. We're trying these out with a few invited testers. If you've found your way here, you're welcome to play too.</p>
+    {% if lab.size > 0 %}
+    <p class="lab-feedback" data-lab-feedback hidden>
+      <span>Invited to try these out? Send Mike your thoughts.</span>
+      <button type="button" class="me__button">Give feedback</button>
+    </p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="wrap topics">
+  <h2>Experiments</h2>
+  {% if lab.size > 0 %}
+  <div class="grid">
+    {% for g in lab %}
+    <article class="tile tile--game tile--lab" data-lab-id="{{ g.id }}">
+      <img class="tile__icon" src="{{ g.icon | default: 'lab.svg' | prepend: '/assets/games/' | relative_url }}" alt="{{ g.alt | default: 'Fables Lab experiment' | escape }}" width="64" height="64">
+      <h3 class="lab__names"><span>Name ideas:</span> {% for n in g.names %}{{ n | escape }}{% unless forloop.last %} · {% endunless %}{% endfor %}</h3>
+      <p>{{ g.idea }}</p>
+      <p><b>What we're trying to learn:</b> {{ g.learn }}</p>
+      <p class="tile__status">For {{ g.audience }} · In the Lab since {{ g.entered | date: "%B %-d, %Y" }}</p>
+      <p class="lab__try"><a class="me__button" href="{{ g.url | relative_url }}">Try it</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="topics__blurb">No experiments right now. Check back soon.</p>
+  {% endif %}
+
+  {% if aside.size > 0 %}
+  <h2>Tried and set aside</h2>
+  <p class="topics__blurb">A negative result is still a result.</p>
+  <div class="grid">
+    {% for g in aside %}
+    <article class="tile tile--game tile--soon">
+      <h3 class="lab__names">{% for n in g.names %}{{ n | escape }}{% unless forloop.last %} · {% endunless %}{% endfor %}</h3>
+      <p>{{ g.idea }}</p>
+      <p><b>What we learned:</b> {{ g.learned }}</p>
+      <p class="tile__status"><a href="{{ g.url | relative_url }}">Still viewable</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if moved.size > 0 %}
+  <h2>Moved to the shelves</h2>
+  <div class="grid">
+    {% for g in moved %}
+    <article class="tile tile--game tile--link">
+      {% if g.icon %}<img class="tile__icon" src="{{ g.icon | prepend: '/assets/games/' | relative_url }}" alt="{{ g.alt | default: g.name | escape }}" width="64" height="64">{% endif %}
+      <h3><a href="{{ g.url | relative_url }}">{{ g.name }}</a></h3>
+      <p>{{ g.summary }}</p>
+      <p class="tile__status">In the Lab from {{ g.from_lab | date: "%B %-d, %Y" }} · Play now</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<section class="origins">
+  <div class="wrap">
+    <h2>Privacy</h2>
+    <p>This page and the Lab games send nothing anywhere: no forms, no accounts, no analytics. Progress stays in your browser. Give feedback writes a short message for you to send yourself, by text, email or however you like, to the person who invited you.</p>
+  </div>
+</section>
+
+{% if lab.size > 0 %}
+{%- capture games_json -%}[{%- for g in lab -%}{"id":{{ g.id | jsonify }},"names":{{ g.names | jsonify }},"stars":{% if g.stars %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]{%- endcapture -%}
+<script type="application/json" id="lab-games">{{ games_json }}</script>
+<script src="{{ '/assets/fables-core/fables.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/fables-core/lab.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/lab.js' | relative_url }}" defer></script>
+{% endif %}

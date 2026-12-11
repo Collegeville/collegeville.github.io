@@ -23,6 +23,14 @@ The Games page is the catalog of the Fables family, built from `_data/games.yml`
 
 Jekyll builds the cards from the file on GitHub, so there is no script to run and the cards can't drift from the list. The page groups the games by their `category`, in the order and with the titles set in `_data/game_categories.yml` (Computing, Data and Research, Math, Music, Young Learners); add a category there before using it. Also add the game to the org profile README in [Collegeville/.github](https://github.com/Collegeville/.github); its weekly check flags any game missing there.
 
+## Fables Lab
+
+`lab.html` (`/lab/`) is Fables Lab, where new game ideas get their first try with a few invited testers. It is linked by one quiet card at the bottom of the Games page ("Enter Fables Lab."). It lists entries in `_data/games.yml` with `status: lab` (three name ideas, the idea, what we're trying to learn, who it's for, the date it entered, and **Try it**), then **Tried and set aside** (`status: set-aside`, with `learned:`) and **Moved to the shelves** (live games with `from_lab:`), each left out while empty. The fields are described at the top of `_data/games.yml`. **Give feedback** opens FablesCore's panel (`assets/fables-core/lab.js`), which writes a message for the tester to send themselves; the site sends nothing.
+
+The Lab page has `noindex`, is left out of the sitemap, and is marked `private: true`, so it loads no web fonts and no analytics: nothing from any other site. Lab and set-aside entries never appear on the Games page, in the feed, the "New in the Fables family" alert, Fables Today, daily lists or the org profile README, which all list only live games. How to start, promote or set aside an experiment is in FablesCore's [docs/LAB.md](https://github.com/Collegeville/FablesCore/blob/main/docs/LAB.md).
+
+**Tests** (`test/`, run on every pull request by the Site tests workflow) build the site with Jekyll, as it is and with sample Lab entries, and check all of the above. To run them on a Mac: `bundle install`, then `npm test`.
+
 ## Community pages for the games
 
 - `games/ideas.html` (`/games/ideas/`): "Have an idea for a Fables game?", linked from the Games page. Its two doors open FablesCore's `game-idea` issue form and the build page.
