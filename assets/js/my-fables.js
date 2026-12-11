@@ -362,7 +362,7 @@
       }
     };
     out.replaceChildren(
-      el('p', {}, 'Your level sets where Unlimited starts in each game, and after the daily puzzle you can play one more at your level. The daily puzzle stays the same for everyone.'),
+      el('p', {}, 'Your level sets where Unlimited starts in each game, and after the daily puzzle you can play one more at your level. In every list, the first level is the easiest and each one after it is harder: Level 1, Monday or Early reader is the easiest. The daily puzzle stays the same for everyone.'),
       el('ul', { class: 'me__levels' }, games.map((g) => {
         const mine = settingsOf(g.id).myLevel;
         const label = (v) => g.labels?.[v] ?? g.labels?.[String(v)] ?? `Level ${v}`;

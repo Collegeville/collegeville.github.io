@@ -1,6 +1,9 @@
 <footer class="site-footer">
   <div class="wrap">
     <p>Led by Michael A. Heroux.</p>
+    {%- unless page.private %}
+    <p class="site-footer__report">Spotted a problem with this page? <a href="https://github.com/Collegeville/collegeville.github.io/issues/new?title={{ page.title | default: site.title | prepend: 'Problem on ' | cgi_escape }}&amp;body={{ page.url | absolute_url | prepend: 'Page: ' | cgi_escape }}">Tell us.</a></p>
+    {%- endunless %}
     <p class="site-footer__license">&copy; 2026 Michael A. Heroux. Code under <a href="https://opensource.org/license/mit">MIT</a>, content under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
 </footer>
