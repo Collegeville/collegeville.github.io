@@ -13,6 +13,24 @@
 #   status:   live, in-progress, or planned. A game needs an icon before it can be live.
 #   launched: the day it went live (YYYY-MM-DD), for the new-games feed (/games/feed.xml) and the
 #             "New in the Fables family" alert; set it when the status becomes live.
+#
+# Fables Lab (the /lab/ page) has two more statuses. The Games page, the new-games feed, the "New in
+# the Fables family" alert, Fables Today, daily lists and the org profile README all ignore them.
+#   status: lab        an experiment being tried out with invited testers. In place of a single
+#                      display name it has:
+#     names:    the three name ideas, a list, shown as equals ([StepFables, BalanceKids, UndoFables])
+#     name:     the repository name (url and icon as usual)
+#     id:       its stable id (for example lab-steps), the id its progress is kept under; it never
+#               changes, even when the game is renamed on promotion
+#     idea:     one line on the idea
+#     learn:    one line on what we're trying to learn
+#     audience: who it is for
+#     entered:  the day it entered the Lab (YYYY-MM-DD)
+#     stars:    true for a Young Learners experiment (results are stars, one line per player)
+#   status: set-aside  an experiment that didn't go on: keep its fields and add
+#     learned:  one line on what was learned
+# A promoted experiment becomes a normal entry (status live, on its shelf); keep `entered:` as
+# `from_lab:` so the Lab page lists it under "Moved to the shelves".
 
 - name: CodeFables
   url: /CodeFables/

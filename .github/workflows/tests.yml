@@ -1,0 +1,26 @@
+name: Site tests
+
+# Builds the site with Jekyll and checks it (test/): Fables Lab, and that Lab entries stay out of
+# the Games page, the new-games feed, the "New in the Fables family" alert, Fables Today and daily
+# lists. Runs on every pull request and push to main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm test
