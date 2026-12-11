@@ -3,7 +3,7 @@
   "private": true,
   "description": "Checks of the built site (Fables Lab and the catalog). Needs Ruby with Bundler (bundle install) and Node 20 or later.",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   },
   "license": "MIT"
 }
