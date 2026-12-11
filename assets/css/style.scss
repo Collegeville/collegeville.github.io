@@ -313,6 +313,7 @@ h2 {
 .site-footer { font-family: var(--font-ui); font-size: 0.8rem; line-height: 1.5; color: var(--color-muted); padding-bottom: 2.5rem; }
 .site-footer p { margin: 0; }
 .site-footer .site-footer__license { margin-top: 0.35rem; font-size: 0.75rem; }
+.site-footer .site-footer__report { margin-top: 0.35rem; }
 .site-footer a { color: inherit; }
 
 /* My Fables (/games/me/): My daily list, and /games/today/ (assets/js/fables-list.js) --- */
@@ -442,8 +443,8 @@ h2 {
 .me__steps { padding-left: 1.4rem; }
 .me__share-icon { vertical-align: -4px; color: #0a84ff; }
 .me__levels { list-style: none; padding: 0; margin: 0; }
-.me__levels li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; padding: 0.4rem 0; border-top: 1px solid var(--color-rule); max-width: 32rem; }
-.me__levels select { font: inherit; padding: 0.25rem; }
+.me__levels li { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; align-items: center; gap: 0.5rem 1rem; padding: 0.4rem 0; border-top: 1px solid var(--color-rule); max-width: 32rem; }
+.me__levels select { font: inherit; padding: 0.25rem; width: 100%; }
 .me__privacy { max-width: 46rem; margin-top: 3rem; color: var(--color-muted); font-size: 0.88rem; }
 .mylist__move .mylist__remove { width: auto; padding: 0 0.8rem; }
 
