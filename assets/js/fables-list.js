@@ -69,12 +69,18 @@
     else storage.removeItem(LIST_KEY);
   }
 
+  // A Young Learners game keeps each child's records apart (fables:<game>@<player>:records), so
+  // its records are read for the device's current child (fables:kids:current) as well as the plain
+  // ones (FablesCore 0.20.1, CatchFables issue #7).
   function playedToday(gameId, day) {
-    let records;
-    try {
-      records = Object.values(JSON.parse(storage?.getItem(`fables:${gameId}:records`) ?? '{}') ?? {});
-    } catch {
-      return false;
+    let who = null;
+    try { who = JSON.parse(storage?.getItem('fables:kids:current') ?? 'null'); } catch { who = null; }
+    const keys = [`fables:${gameId}:records`, ...(typeof who === 'string' && who ? [`fables:${gameId}@${who}:records`] : [])];
+    const records = [];
+    for (const key of keys) {
+      try {
+        records.push(...Object.values(JSON.parse(storage?.getItem(key) ?? '{}') ?? {}));
+      } catch { /* unreadable records count as none */ }
     }
     const todays = records.filter((r) => r?.track === 'daily' && r.date === day);
     if (todays.some((r) => !r.set)) return true;
