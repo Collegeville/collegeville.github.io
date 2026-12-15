@@ -91,7 +91,16 @@ test('/lab/ lists StepFables, the Lab’s first experiment', () => {
   assert.match(html, /href="\/StepFables\/">Try it</);
   assert.match(html, /src="\/assets\/games\/stepfables\.svg"/);
   const games = JSON.parse(/<script type="application\/json" id="lab-games">(.*?)<\/script>/.exec(html)[1]);
-  assert.deepEqual(games, [{ id: 'lab-steps', names: ['StepFables', 'BalanceKids', 'UndoFables'], stars: true }]);
+  assert.deepEqual(games.find((g) => g.id === 'lab-steps'), { id: 'lab-steps', names: ['StepFables', 'BalanceKids', 'UndoFables'], stars: true });
+});
+
+test('/lab/ lists HandoffFables, with its three name ideas and its stable id', () => {
+  const html = real('lab/index.html');
+  assert.match(html, /Name ideas:<\/span> HandoffFables · DelegateFables · BriefFables/);
+  assert.match(html, /href="\/HandoffFables\/">Try it</);
+  assert.match(html, /src="\/assets\/games\/handofffables\.svg"/);
+  const games = JSON.parse(/<script type="application\/json" id="lab-games">(.*?)<\/script>/.exec(html)[1]);
+  assert.deepEqual(games.find((g) => g.id === 'lab-handoff'), { id: 'lab-handoff', names: ['HandoffFables', 'DelegateFables', 'BriefFables'], stars: false });
 });
 
 test('/lab/ leaves out empty sections, and says so when there are no experiments', () => {

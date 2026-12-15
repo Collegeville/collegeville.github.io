@@ -352,3 +352,15 @@
   status: lab
   entered: 2026-12-11
   stars: true
+
+- names: [HandoffFables, DelegateFables, BriefFables]
+  name: HandoffFables
+  id: lab-handoff
+  url: /HandoffFables/
+  icon: handofffables.svg
+  alt: "HandoffFables icon: a cream card passing along a sky-blue arrow to a second, paler card"
+  idea: "Learn to direct work: write a clear spec, break the work into chunks, and check the result, whether it goes to an AI tool or a person."
+  learn: "Do the three rounds (Spec, Chunk, Eval) teach directing work? Is each round about a minute on a phone? Is the Chunk round's tap-a-card, tap-a-chunk flow clear? Which name works?"
+  audience: "College students learning to build with AI tools, and anyone who hands off work"
+  status: lab
+  entered: 2026-12-15
