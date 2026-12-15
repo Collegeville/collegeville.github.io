@@ -212,6 +212,12 @@ h2 {
 
 /* Games page: "Why games?" link in the header and its popup --------------- */
 .hero__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.25rem 3rem; }
+/* Wide, landscape screens: let the page intro run across the green band, with the
+   Why games? link beside it, instead of a narrow column. */
+@media (min-width: 56rem) and (orientation: landscape) {
+  .hero--page .hero__row { flex-wrap: nowrap; }
+  .hero--page .hero__row p { max-width: none; flex: 1 1 auto; }
+}
 .hero__more {
   font: 600 1rem/1.4 var(--font-ui);
   color: var(--color-copper-light);
@@ -225,6 +231,8 @@ h2 {
   text-underline-offset: 0.2em;
 }
 .hero__more:hover { color: var(--color-on-pine); }
+.hero p a { color: var(--color-copper-light); text-underline-offset: 0.2em; }
+.hero p a:hover { color: var(--color-on-pine); }
 .hero__more:focus-visible { outline: 2px solid var(--color-copper-light); outline-offset: 3px; }
 
 .popup {
