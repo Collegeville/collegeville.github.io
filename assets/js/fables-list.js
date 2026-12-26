@@ -153,7 +153,8 @@
         const next = list.games.find((g) => !doneToday(list, g.id, day));
         status.replaceChildren(
           el('span', {}, done === chosen.length ? `All ${chosen.length} done for today.` : `${done} of ${chosen.length} done today. `),
-          next && el('a', { class: 'mylist__go', href: '/games/today/' }, done ? `Continue: ${next.name}` : 'Start my list'));
+          // replaceChildren prints undefined as text, so there must be something here when all are done.
+          next ? el('a', { class: 'mylist__go', href: '/games/today/' }, done ? `Continue: ${next.name}` : 'Start my list') : '');
       }
 
       // My list: only the chosen games, in order.
@@ -245,7 +246,7 @@
         const next = list.games.find((g) => !doneToday(list, g.id, day));
         const started = list.games.some((g) => doneToday(list, g.id, day));
         line.replaceChildren(`My daily list: ${list.games.length === 1 ? '1 game' : `${list.games.length} games`}`,
-          next ? [' · ', el('a', { class: 'mylist__inline-go', href: '/games/today/' }, started ? `Continue: ${next.name}` : 'Start')] : ' · all done today',
+          ...(next ? [' · ', el('a', { class: 'mylist__inline-go', href: '/games/today/' }, started ? `Continue: ${next.name}` : 'Start')] : [' · all done today']),
           ' · ', el('a', { href: ME_LIST }, 'Edit'));
       }
       for (const tile of document.querySelectorAll('[data-game]')) {
