@@ -199,6 +199,9 @@
             el('span', { class: 'mylist__shelf-title' }, s.title),
             el('span', { class: 'mylist__count' }, `${on} of ${s.games.length} on your list`),
             fresh && el('span', { class: 'mylist__new' }, 'New')),
+          el('p', { class: 'mylist__shelf-buttons' },
+            el('button', { type: 'button', 'data-focus': `shelf:${s.key}:all`, disabled: on === s.games.length, onclick: () => setShelf(true) }, 'Add all'),
+            el('button', { type: 'button', 'data-focus': `shelf:${s.key}:none`, disabled: on === 0, onclick: () => setShelf(false) }, 'Remove all')),
           el('ul', { class: 'mylist__games', 'aria-label': `${s.title} games` }, s.games.map((g) => {
             const checked = chosen.includes(g.id);
             return el('li', { class: `mylist__game${checked ? ' is-on' : ''}` },
@@ -210,10 +213,7 @@
                 el('span', { class: 'mylist__name' }, g.name)),
               isNew(g.id) && el('span', { class: 'mylist__new' }, 'New'),
               g.summary && el('span', { class: 'mylist__summary' }, g.summary));
-          })),
-          el('p', { class: 'mylist__shelf-buttons' },
-            el('button', { type: 'button', 'data-focus': `shelf:${s.key}:all`, disabled: on === s.games.length, onclick: () => setShelf(true) }, 'Add all'),
-            el('button', { type: 'button', 'data-focus': `shelf:${s.key}:none`, disabled: on === 0, onclick: () => setShelf(false) }, 'Remove all')));
+          })));
         details.addEventListener('toggle', () => { if (details.open) open.add(s.key); else open.delete(s.key); });
         return details;
       }));
